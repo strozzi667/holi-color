@@ -1,0 +1,515 @@
+{% extends "billetterie/admin_base.html" %}
+
+{% block title %}Scanner QR — HOLI COLOR ADMIN{% endblock %}
+{% block topbar_title %}Scanner les billets{% endblock %}
+
+{% block content %}
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+.scan-container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.scan-header {
+    margin-bottom: 25px;
+}
+
+.scan-header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 900;
+    color: white;
+}
+
+.scan-header p {
+    margin: 0;
+    color: #9999ad;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.scan-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #b98aff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.scan-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr);
+    gap: 20px;
+}
+
+.scan-card {
+    padding: 22px;
+    background: #1c1c29;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 17px;
+}
+
+.scan-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.scan-card-title h2 {
+    margin: 0;
+    color: white;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.scan-live {
+    color: #70e9b2;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.scan-live::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #37df8a;
+}
+
+#reader {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(166,107,255,.3) !important;
+    border-radius: 14px;
+    background: #10101a;
+}
+
+#reader video {
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#reader__dashboard {
+    padding: 12px !important;
+    color: white !important;
+}
+
+#reader button {
+    padding: 10px 13px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #7c4dff !important;
+    color: white !important;
+    font-weight: 800 !important;
+}
+
+#reader select {
+    padding: 9px !important;
+    border: 1px solid rgba(255,255,255,.15) !important;
+    border-radius: 8px !important;
+    background: #10101a !important;
+    color: white !important;
+}
+
+.scan-help {
+    margin: 15px 0 0;
+    color: #9999ad;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.scan-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+    color: #85859a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.scan-divider::before,
+.scan-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(255,255,255,.1);
+}
+
+.scan-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #dedeea;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.scan-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    outline: none;
+    background: #10101a;
+    color: white;
+    font-size: 12px;
+}
+
+.scan-input:focus {
+    border-color: #9747ff;
+    box-shadow: 0 0 0 3px rgba(151,71,255,.12);
+}
+
+.scan-input::placeholder {
+    color: #77778b;
+}
+
+.scan-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 13px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(110deg,#9747ff,#328bff);
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.scan-button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.scan-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.scan-result {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.scan-result.success {
+    display: block;
+    border: 1px solid rgba(57,217,154,.3);
+    background: rgba(57,217,154,.1);
+    color: #72e9b7;
+}
+
+.scan-result.error {
+    display: block;
+    border: 1px solid rgba(255,99,120,.3);
+    background: rgba(255,99,120,.1);
+    color: #ff91a0;
+}
+
+.scan-info {
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid rgba(151,71,255,.18);
+    border-radius: 11px;
+    background: rgba(151,71,255,.08);
+    color: #bcbcd0;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.scan-info strong {
+    color: white;
+}
+
+.scan-rules {
+    margin-top: 20px;
+}
+
+.scan-rules h3 {
+    margin: 0 0 15px;
+    color: white;
+    font-size: 13px;
+}
+
+.scan-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 13px;
+    color: #aaaabd;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.scan-rule-icon {
+    color: #a77aff;
+}
+
+@media(max-width:750px) {
+    .scan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scan-card {
+        padding: 16px;
+    }
+}
+</style>
+
+<section class="scan-container">
+
+    <header class="scan-header">
+        <span class="scan-label">ÉQUIPE 667 · CONTRÔLE D'ACCÈS</span>
+
+        <h1>Scanner les billets</h1>
+
+        <p>
+            Scanne le QR code du participant ou saisis manuellement
+            le numéro du billet pour vérifier son accès à HOLI COLOR.
+        </p>
+    </header>
+
+    <div class="scan-grid">
+
+        <div class="scan-card">
+
+            <div class="scan-card-title">
+                <h2>Caméra de contrôle</h2>
+                <span class="scan-live">PRÊT</span>
+            </div>
+
+            <div id="reader"></div>
+
+            <p class="scan-help">
+                Autorise l'accès à la caméra. Sur téléphone,
+                privilégie la caméra arrière.
+            </p>
+
+            <div class="scan-divider">OU SAISIE MANUELLE</div>
+
+            <form id="scan-form" class="scan-form">
+                {% csrf_token %}
+
+                <label for="qr-token">NUMÉRO DU BILLET</label>
+
+                <input
+                    class="scan-input"
+                    id="qr-token"
+                    name="token"
+                    type="text"
+                    placeholder="Colle le numéro UUID du billet"
+                    autocomplete="off"
+                    required
+                >
+
+                <button
+                    class="scan-button"
+                    id="scan-submit"
+                    type="submit"
+                >
+                    VÉRIFIER LE BILLET
+                </button>
+            </form>
+
+            <div
+                id="scan-result"
+                class="scan-result"
+                aria-live="polite"
+            ></div>
+
+        </div>
+
+        <aside class="scan-card">
+
+            <div class="scan-card-title">
+                <h2>Règles de contrôle</h2>
+            </div>
+
+            <div class="scan-rules">
+
+                <div class="scan-rule">
+                    <span class="scan-rule-icon">✓</span>
+                    <span>
+                        Le paiement doit être confirmé par l'administration.
+                    </span>
+                </div>
+
+                <div class="scan-rule">
+                    <span class="scan-rule-icon">✓</span>
+                    <span>
+                        La réservation doit être confirmée et non annulée.
+                    </span>
+                </div>
+
+                <div class="scan-rule">
+                    <span class="scan-rule-icon">✓</span>
+                    <span>
+                        Chaque billet ne peut être utilisé qu'une seule fois.
+                    </span>
+                </div>
+
+                <div class="scan-rule">
+                    <span class="scan-rule-icon">✓</span>
+                    <span>
+                        Un billet déjà scanné est automatiquement refusé.
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="scan-info">
+                <strong>Contrôle sécurisé</strong><br>
+                La validation est enregistrée dans la base de données.
+                Ne laisse entrer aucun participant sans confirmation
+                positive du serveur.
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const form = document.getElementById("scan-form");
+    const input = document.getElementById("qr-token");
+    const result = document.getElementById("scan-result");
+    const button = document.getElementById("scan-submit");
+
+    const csrfInput = document.querySelector(
+        "[name=csrfmiddlewaretoken]"
+    );
+
+    const csrf = csrfInput ? csrfInput.value : "";
+
+    let verifying = false;
+    let scanner = null;
+    let lastScanned = "";
+
+    async function verifyTicket(token) {
+        token = token.trim();
+
+        if (!token || verifying) return;
+
+        verifying = true;
+        button.disabled = true;
+        button.textContent = "VÉRIFICATION...";
+
+        result.className = "scan-result";
+        result.style.display = "block";
+        result.textContent = "Vérification du billet en cours...";
+
+        try {
+            const response = await fetch(
+                "{% url 'billetterie:verifier_qr' %}",
+                {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": csrf,
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: new URLSearchParams({
+                        token: token
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            result.className =
+                "scan-result " + (data.ok ? "success" : "error");
+
+            result.textContent =
+                data.message +
+                (data.nom
+                    ? " — Participant : " + data.nom +
+                      " | Billet : " + data.numero
+                    : "");
+
+            if (data.ok) {
+                input.value = "";
+            }
+
+        } catch (error) {
+            result.className = "scan-result error";
+            result.textContent =
+                "Erreur de connexion au serveur. Réessaie.";
+        } finally {
+            verifying = false;
+            button.disabled = false;
+            button.textContent = "VÉRIFIER LE BILLET";
+        }
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        verifyTicket(input.value);
+    });
+
+    if (typeof Html5Qrcode !== "undefined") {
+        scanner = new Html5Qrcode("reader");
+
+        scanner.start(
+            { facingMode: "environment" },
+            {
+                fps: 10,
+                qrbox: {
+                    width: 220,
+                    height: 220
+                }
+            },
+            function (decodedText) {
+                if (decodedText === lastScanned || verifying) return;
+
+                lastScanned = decodedText;
+                input.value = decodedText;
+
+                verifyTicket(decodedText);
+
+                setTimeout(function () {
+                    lastScanned = "";
+                }, 3000);
+            },
+            function () {
+                // Ignore les erreurs normales de lecture.
+            }
+        ).catch(function () {
+            result.className = "scan-result error";
+            result.style.display = "block";
+            result.textContent =
+                "Caméra indisponible. Tu peux saisir le numéro manuellement.";
+        });
+    } else {
+        result.className = "scan-result error";
+        result.style.display = "block";
+        result.textContent =
+            "Le module de lecture QR n'a pas pu être chargé.";
+    }
+
+})();
+</script>
+{% endblock %}

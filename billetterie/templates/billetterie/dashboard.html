@@ -1,0 +1,633 @@
+{% extends "billetterie/admin_base.html" %}
+
+{% block title %}Tableau de bord — HOLI COLOR ADMIN{% endblock %}
+{% block topbar_title %}Vue d'ensemble{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard {
+    width: 100%;
+}
+
+.welcome-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(166,107,255,.2);
+    border-radius: 19px;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(255,79,154,.18), transparent 35%),
+        linear-gradient(115deg, #202037, #1b1b2a);
+}
+
+.welcome-card::after {
+    content: "HC";
+    position: absolute;
+    right: 35px;
+    top: 0;
+    color: rgba(255,255,255,.035);
+    font-family: Manrope, sans-serif;
+    font-size: 130px;
+    font-weight: 900;
+    pointer-events: none;
+}
+
+.welcome-eyebrow {
+    margin: 0 0 10px;
+    color: #ff75ad;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+}
+
+.welcome-card h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: Manrope, sans-serif;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 900;
+}
+
+.welcome-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 11px 0 0;
+    color: #b7b7cb;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dashboard-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.dashboard-section-title {
+    margin: 28px 0 15px;
+    font-family: Manrope, sans-serif;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 145px;
+    padding: 21px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+    background: #1c1c29;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    top: -35px;
+    right: -30px;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .12;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    color: #a5a5b8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.stat-value {
+    display: block;
+    margin-top: 16px;
+    font-family: Manrope, sans-serif;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.stat-note {
+    display: block;
+    margin-top: 5px;
+    color: #85859a;
+    font-size: 10px;
+}
+
+.blue { --accent: #35a7ff; }
+.pink { --accent: #ff4f9a; }
+.purple { --accent: #a66bff; }
+.orange { --accent: #ff9b42; }
+.green { --accent: #39d99a; }
+.red { --accent: #ff6378; }
+
+.capacity-card {
+    margin-top: 17px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+    background: #1c1c29;
+}
+
+.capacity-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.capacity-heading strong {
+    font-size: 13px;
+}
+
+.capacity-heading span {
+    color: #a5a5b8;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #303041;
+}
+
+.progress-fill {
+    height: 100%;
+    max-width: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #35a7ff, #a66bff, #ff4f9a);
+}
+
+.capacity-legend {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    color: #9999ad;
+    font-size: 10px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.quick-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 75px;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px;
+    background: #1c1c29;
+    transition: .2s ease;
+}
+
+.quick-link:hover {
+    transform: translateY(-3px);
+    background: #252536;
+    border-color: rgba(166,107,255,.3);
+}
+
+.quick-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(166,107,255,.13);
+    font-size: 18px;
+}
+
+.quick-link strong {
+    display: block;
+    font-size: 11px;
+}
+
+.quick-link small {
+    display: block;
+    margin-top: 4px;
+    color: #9292a7;
+    font-size: 9px;
+}
+
+.recent-card {
+    margin-top: 17px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+    background: #1c1c29;
+}
+
+.recent-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.recent-heading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.recent-heading p {
+    margin: 5px 0 0;
+    color: #9292a7;
+    font-size: 10px;
+}
+
+.participant-name {
+    display: block;
+    color: white;
+    font-weight: 800;
+}
+
+.participant-date {
+    display: block;
+    margin-top: 5px;
+    color: #85859a;
+    font-size: 10px;
+}
+
+.amount {
+    color: #75c4ff !important;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.status {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-waiting {
+    background: rgba(255,155,66,.12);
+    color: #ffbd7e;
+}
+
+.status-confirmed {
+    background: rgba(57,217,154,.12);
+    color: #72e9b7;
+}
+
+.status-refused,
+.status-cancelled {
+    background: rgba(255,99,120,.12);
+    color: #ff91a0;
+}
+
+.empty-dashboard {
+    padding: 35px 15px !important;
+    color: #9292a7 !important;
+    text-align: center;
+}
+
+@media(max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 550px) {
+    .welcome-card {
+        padding: 23px 18px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+        min-height: 125px;
+    }
+
+    .stat-value {
+        font-size: 23px;
+    }
+
+    .quick-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .quick-link {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .quick-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .quick-link strong {
+        font-size: 10px;
+    }
+}
+</style>
+
+<div class="dashboard">
+
+    <section class="welcome-card">
+
+        <p class="welcome-eyebrow">
+            ADMINISTRATION · ÉQUIPE 667
+        </p>
+
+        <h1>Bienvenue, {{ request.user.username }}.</h1>
+
+        <p>
+            Voici l'espace central de gestion de HOLI COLOR — 3ᵉ ÉDITION.
+            Suivez les réservations, contrôlez les paiements et gérez
+            les entrées de votre événement.
+        </p>
+
+        <div class="dashboard-actions">
+            <a href="{% url 'billetterie:reservations' %}" class="admin-button">
+                Voir les réservations
+            </a>
+
+            <a href="{% url 'billetterie:scanner' %}" class="admin-button admin-button-secondary">
+                Scanner les billets
+            </a>
+        </div>
+
+    </section>
+
+    <h2 class="dashboard-section-title">Résumé de l'événement</h2>
+
+    <section class="stats-grid">
+
+        <article class="stat-card blue">
+            <div class="stat-top">
+                <span class="stat-label">Places réservées</span>
+                <span class="stat-icon">♙</span>
+            </div>
+            <strong class="stat-value">{{ occupied }} / {{ capacity }}</strong>
+            <span class="stat-note">Places occupées sur 50</span>
+        </article>
+
+        <article class="stat-card pink">
+            <div class="stat-top">
+                <span class="stat-label">Places disponibles</span>
+                <span class="stat-icon">＋</span>
+            </div>
+            <strong class="stat-value">{{ available }}</strong>
+            <span class="stat-note">Capacité restante</span>
+        </article>
+
+        <article class="stat-card orange">
+            <div class="stat-top">
+                <span class="stat-label">Paiements en attente</span>
+                <span class="stat-icon">◷</span>
+            </div>
+            <strong class="stat-value">{{ pending_count }}</strong>
+            <span class="stat-note">À vérifier et à traiter</span>
+        </article>
+
+        <article class="stat-card green">
+            <div class="stat-top">
+                <span class="stat-label">Paiements confirmés</span>
+                <span class="stat-icon">✓</span>
+            </div>
+            <strong class="stat-value">{{ paid_count }}</strong>
+            <span class="stat-note">Paiements validés</span>
+        </article>
+
+        <article class="stat-card purple">
+            <div class="stat-top">
+                <span class="stat-label">Billets créés</span>
+                <span class="stat-icon">▣</span>
+            </div>
+            <strong class="stat-value">{{ total_billets }}</strong>
+            <span class="stat-note">Billets individuels générés</span>
+        </article>
+
+        <article class="stat-card blue">
+            <div class="stat-top">
+                <span class="stat-label">Entrées validées</span>
+                <span class="stat-icon">▦</span>
+            </div>
+            <strong class="stat-value">{{ checked_count }}</strong>
+            <span class="stat-note">Billets déjà scannés</span>
+        </article>
+
+        <article class="stat-card red">
+            <div class="stat-top">
+                <span class="stat-label">Paiements refusés</span>
+                <span class="stat-icon">×</span>
+            </div>
+            <strong class="stat-value">{{ refused_count }}</strong>
+            <span class="stat-note">Paiements non acceptés</span>
+        </article>
+
+        <article class="stat-card pink">
+            <div class="stat-top">
+                <span class="stat-label">Réservations actives</span>
+                <span class="stat-icon">♧</span>
+            </div>
+            <strong class="stat-value">{{ total_reservations }}</strong>
+            <span class="stat-note">Réservations non annulées</span>
+        </article>
+
+    </section>
+
+    <h2 class="dashboard-section-title">Occupation des places</h2>
+
+    <section class="capacity-card">
+
+        <div class="capacity-heading">
+            <strong>Progression des réservations</strong>
+            <span>{{ occupied }} places sur {{ capacity }}</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {% widthratio occupied capacity 100 %}%;">
+            </div>
+        </div>
+
+        <div class="capacity-legend">
+            <span>{{ occupied }} places occupées</span>
+            <span>{{ available }} places disponibles</span>
+        </div>
+
+    </section>
+
+    <h2 class="dashboard-section-title">Accès rapide</h2>
+
+    <section class="quick-grid">
+
+        <a href="{% url 'billetterie:reservations' %}" class="quick-link">
+            <span class="quick-icon">♙</span>
+            <span>
+                <strong>Participants</strong>
+                <small>Consulter les réservations</small>
+            </span>
+        </a>
+
+        <a href="{% url 'billetterie:paiements' %}" class="quick-link">
+            <span class="quick-icon">▤</span>
+            <span>
+                <strong>Paiements</strong>
+                <small>Confirmer ou refuser</small>
+            </span>
+        </a>
+
+        <a href="{% url 'billetterie:billets' %}" class="quick-link">
+            <span class="quick-icon">▣</span>
+            <span>
+                <strong>Billets</strong>
+                <small>Gérer les QR codes</small>
+            </span>
+        </a>
+
+        <a href="{% url 'billetterie:scanner' %}" class="quick-link">
+            <span class="quick-icon">▦</span>
+            <span>
+                <strong>Scanner</strong>
+                <small>Contrôler les entrées</small>
+            </span>
+        </a>
+
+    </section>
+
+    <section class="recent-card">
+
+        <div class="recent-heading">
+            <div>
+                <h2>Dernières réservations</h2>
+                <p>Les 100 réservations les plus récentes</p>
+            </div>
+
+            <a href="{% url 'billetterie:reservations' %}" class="admin-button admin-button-secondary">
+                Tout voir →
+            </a>
+        </div>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Participant</th>
+                        <th>WhatsApp</th>
+                        <th>Billet</th>
+                        <th>Montant</th>
+                        <th>Paiement</th>
+                        <th>Réservation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for r in reservations %}
+                    <tr>
+
+                        <td>
+                            <strong class="participant-name">
+                                {{ r.nom_complet }}
+                            </strong>
+                            <small class="participant-date">
+                                {{ r.date_reservation|date:"d/m/Y à H:i" }}
+                            </small>
+                        </td>
+
+                        <td>{{ r.whatsapp }}</td>
+
+                        <td>{{ r.get_type_billet_display }}</td>
+
+                        <td class="amount">{{ r.montant }} $</td>
+
+                        <td>
+                            {% if r.paiement.statut == "confirme" %}
+                                <span class="status status-confirmed">Confirmé</span>
+                            {% elif r.paiement.statut == "refuse" %}
+                                <span class="status status-refused">Refusé</span>
+                            {% else %}
+                                <span class="status status-waiting">En attente</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if r.statut == "confirmee" %}
+                                <span class="status status-confirmed">Confirmée</span>
+                            {% elif r.statut == "annulee" %}
+                                <span class="status status-cancelled">Annulée</span>
+                            {% else %}
+                                <span class="status status-waiting">En attente</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-dashboard">
+                            Aucune réservation enregistrée pour le moment.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

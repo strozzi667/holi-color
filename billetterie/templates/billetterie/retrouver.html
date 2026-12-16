@@ -1,0 +1,625 @@
+{% extends "billetterie/base.html" %}
+
+{% block title %}Retrouver mon billet — HOLI COLOR{% endblock %}
+
+{% block content %}
+
+<style>
+/* =====================================================
+   HOLI COLOR — PAGE RETROUVER MON BILLET
+   CSS AUTONOME
+   ===================================================== */
+
+.lookup-page,
+.lookup-page * {
+    box-sizing: border-box;
+}
+
+.lookup-page {
+    --pink: #ff399b;
+    --purple: #9147ff;
+    --blue: #397bff;
+    --cyan: #36d9ff;
+
+    min-height: 100vh;
+    padding: 55px 20px 85px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 8% 15%, rgba(145,71,255,.18), transparent 35%),
+        radial-gradient(ellipse at 95% 85%, rgba(255,57,155,.14), transparent 35%),
+        #09090e;
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+.lookup-container {
+    width: 100%;
+    max-width: 1080px;
+    margin: auto;
+}
+
+.lookup-page .booking-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    color: #b7b7c7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.lookup-page .booking-back span {
+    color: var(--pink);
+    font-size: 23px;
+}
+
+.lookup-page .booking-back:hover {
+    color: white;
+    transform: translateX(-4px);
+}
+
+/* CARTE PRINCIPALE */
+
+.lookup-card {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    min-height: 610px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 25px;
+    background: #14141d;
+    box-shadow: 0 28px 80px rgba(0,0,0,.4);
+}
+
+/* PANNEAU VISUEL */
+
+.lookup-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 610px;
+    padding: 55px 42px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,57,155,.55), transparent 35%),
+        radial-gradient(circle at 90% 75%, rgba(54,217,255,.35), transparent 38%),
+        linear-gradient(145deg, #281044, #121a3c 65%, #111020);
+}
+
+.lookup-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .17;
+    background-image: radial-gradient(rgba(255,255,255,.65) 1px, transparent 1px);
+    background-size: 23px 23px;
+    pointer-events: none;
+}
+
+.lookup-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.lookup-glow-one {
+    top: -85px;
+    right: -85px;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 0 80px rgba(255,57,155,.2);
+}
+
+.lookup-glow-two {
+    bottom: -100px;
+    left: -80px;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 0 90px rgba(54,217,255,.17);
+}
+
+.lookup-ticket-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 36px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 22px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.lookup-ticket-icon svg {
+    width: 43px;
+    height: 43px;
+}
+
+.lookup-overline {
+    position: relative;
+    z-index: 1;
+    color: #ff8bc5;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.lookup-visual h1 {
+    position: relative;
+    z-index: 1;
+    margin: 17px 0;
+    color: white;
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    font-size: clamp(45px, 5vw, 65px);
+    font-weight: 900;
+    line-height: .98;
+    letter-spacing: -2.5px;
+}
+
+.lookup-visual h1 span {
+    color: transparent;
+    background: linear-gradient(100deg, #ff65b0, #b17aff, #53d9ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.lookup-visual > p {
+    position: relative;
+    z-index: 1;
+    max-width: 330px;
+    color: rgba(255,255,255,.75);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.lookup-decoration {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 9px;
+    margin-top: 48px;
+}
+
+.lookup-decoration span {
+    display: block;
+    width: 34px;
+    height: 5px;
+    border-radius: 10px;
+    background: #ff399b;
+}
+
+.lookup-decoration span:nth-child(2) {
+    background: #9147ff;
+}
+
+.lookup-decoration span:nth-child(3) {
+    background: #397bff;
+}
+
+.lookup-decoration span:nth-child(4) {
+    background: #36d9ff;
+}
+
+/* PANNEAU FORMULAIRE */
+
+.lookup-form-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px 48px;
+    background: linear-gradient(145deg, #181822, #111119);
+}
+
+.lookup-form-heading {
+    margin-bottom: 32px;
+}
+
+.lookup-form-heading .booking-step {
+    color: #ff69b0;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.lookup-form-heading h2 {
+    margin: 12px 0 8px;
+    color: #fff;
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.lookup-form-heading p {
+    color: #9999aa;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CHAMPS */
+
+.lookup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.lookup-form .booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.lookup-form .booking-field label {
+    color: #e9e9f0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lookup-form .required-star {
+    color: var(--pink);
+    margin-left: 3px;
+}
+
+.lookup-form .booking-field input,
+.lookup-form .booking-field select,
+.lookup-form .booking-field textarea {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 11px;
+    outline: none;
+    background: #0d0d15;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.lookup-form .booking-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.lookup-form .booking-field input::placeholder,
+.lookup-form .booking-field textarea::placeholder {
+    color: #777789;
+}
+
+.lookup-form .booking-field input:focus,
+.lookup-form .booking-field select:focus,
+.lookup-form .booking-field textarea:focus {
+    border-color: var(--purple);
+    background: #12121d;
+    box-shadow: 0 0 0 4px rgba(145,71,255,.14);
+}
+
+.lookup-form .booking-field select option {
+    background: #15151e;
+    color: white;
+}
+
+.lookup-form .field-help {
+    color: #9999aa;
+    font-size: 12px;
+}
+
+.lookup-form .field-error {
+    color: #ff7899;
+    font-size: 12px;
+}
+
+.lookup-form .form-errors {
+    padding: 13px 15px;
+    border: 1px solid rgba(255,70,110,.3);
+    border-radius: 10px;
+    background: rgba(255,70,110,.09);
+    color: #ff91aa;
+    font-size: 13px;
+}
+
+/* BOUTON */
+
+.lookup-form .booking-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 57px;
+    padding: 0 20px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(105deg, #ff399b, #a345f5 55%, #397bff);
+    box-shadow: 0 10px 28px rgba(145,71,255,.25);
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.lookup-form .booking-submit span {
+    font-size: 22px;
+    transition: transform .25s;
+}
+
+.lookup-form .booking-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(145,71,255,.4);
+}
+
+.lookup-form .booking-submit:hover span {
+    transform: translateX(5px);
+}
+
+/* AIDE */
+
+.lookup-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 25px;
+    border: 1px solid rgba(54,217,255,.2);
+    border-radius: 12px;
+    background: rgba(54,217,255,.055);
+}
+
+.lookup-help-icon {
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(54,217,255,.15);
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.lookup-help p {
+    color: #a8a8b8;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* LIEN VERS RÉSERVATION */
+
+.lookup-bottom {
+    padding-top: 23px;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.09);
+    color: #9999aa;
+    font-size: 12px;
+    text-align: center;
+}
+
+.lookup-bottom a {
+    display: inline-block;
+    margin-left: 4px;
+    color: #ff6db5;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.lookup-bottom a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* RESPONSIVE TABLETTE */
+
+@media (max-width: 850px) {
+    .lookup-card {
+        grid-template-columns: .85fr 1.15fr;
+    }
+
+    .lookup-visual {
+        padding: 40px 28px;
+    }
+
+    .lookup-form-area {
+        padding: 40px 28px;
+    }
+
+    .lookup-visual h1 {
+        font-size: 48px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 650px) {
+    .lookup-page {
+        padding: 28px 14px 55px;
+    }
+
+    .lookup-card {
+        grid-template-columns: 1fr;
+        border-radius: 19px;
+    }
+
+    .lookup-visual {
+        min-height: 290px;
+        padding: 30px 25px;
+    }
+
+    .lookup-ticket-icon {
+        width: 55px;
+        height: 55px;
+        margin-bottom: 20px;
+        border-radius: 16px;
+    }
+
+    .lookup-ticket-icon svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .lookup-visual h1 {
+        margin: 12px 0;
+        font-size: 46px;
+    }
+
+    .lookup-visual > p {
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+    .lookup-decoration {
+        margin-top: 25px;
+    }
+
+    .lookup-form-area {
+        padding: 30px 21px;
+    }
+
+    .lookup-form-heading {
+        margin-bottom: 25px;
+    }
+
+    .lookup-form-heading h2 {
+        font-size: 25px;
+    }
+
+    .lookup-form .booking-field input,
+    .lookup-form .booking-field select,
+    .lookup-form .booking-field textarea {
+        min-height: 51px;
+    }
+}
+
+/* PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+    .lookup-page {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .lookup-visual {
+        padding: 25px 20px;
+    }
+
+    .lookup-form-area {
+        padding: 25px 16px;
+    }
+
+    .lookup-visual h1 {
+        font-size: 41px;
+    }
+}
+</style>
+
+<section class="booking-page lookup-page">
+
+    <div class="lookup-container">
+
+        <a class="booking-back" href="{% url 'billetterie:accueil' %}">
+            <span>←</span> Retour à l'accueil
+        </a>
+
+        <div class="lookup-card">
+
+            <div class="lookup-visual">
+                <div class="lookup-glow lookup-glow-one"></div>
+                <div class="lookup-glow lookup-glow-two"></div>
+
+                <div class="lookup-ticket-icon">
+                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M12 19C12 16.8 13.8 15 16 15H48C50.2 15 52 16.8 52 19V25C47.5 25 44 28.5 44 33S47.5 41 52 41V45C52 47.2 50.2 49 48 49H16C13.8 49 12 47.2 12 45V41C16.5 41 20 37.5 20 33S16.5 25 12 25V19Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M32 21V24M32 29V32M32 37V40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <span class="lookup-overline">ESPACE PARTICIPANT</span>
+
+                <h1>Ton billet<br><span>t'attend.</span></h1>
+
+                <p>
+                    Retrouve facilement ta réservation et prépare-toi
+                    à vivre l'expérience HOLI COLOR.
+                </p>
+
+                <div class="lookup-decoration">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div class="lookup-form-area">
+
+                <div class="lookup-form-heading">
+                    <span class="booking-step">ACCÈS À TON BILLET</span>
+                    <h2>Retrouver ma réservation</h2>
+                    <p>Entre les informations utilisées lors de ta réservation.</p>
+                </div>
+
+                <form method="post" class="form-card lookup-form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="form-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="form-field booking-field">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span class="required-star">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="field-help">{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <button class="button button-primary button-full booking-submit" type="submit">
+                        Retrouver mon billet
+                        <span>→</span>
+                    </button>
+                </form>
+
+                <div class="lookup-help">
+                    <span class="lookup-help-icon">i</span>
+                    <p>
+                        Utilise le numéro WhatsApp fourni lors de la réservation
+                        et ton code personnel à 8 chiffres.
+                    </p>
+                </div>
+
+                <div class="lookup-bottom">
+                    Tu n'as pas encore réservé ?
+                    <a href="{% url 'billetterie:reserver' %}">Réserver maintenant</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

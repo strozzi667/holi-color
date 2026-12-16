@@ -1,0 +1,357 @@
+{% extends "billetterie/admin_base.html" %}
+
+{% block title %}Réservations — HOLI COLOR ADMIN{% endblock %}
+{% block topbar_title %}Gestion des réservations{% endblock %}
+
+{% block content %}
+
+<style>
+.reservation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.reservation-count {
+    padding: 10px 15px;
+    border: 1px solid rgba(166,107,255,.2);
+    border-radius: 11px;
+    background: rgba(166,107,255,.09);
+    color: #c9a9ff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.reservation-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 18px;
+    background: #1c1c29;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+}
+
+.filter-search {
+    flex: 2;
+    min-width: 200px;
+}
+
+.filter-status {
+    flex: 1;
+    min-width: 160px;
+}
+
+.reservation-table-card {
+    overflow: hidden;
+    background: #1c1c29;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+}
+
+.reservation-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 19px 21px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.reservation-table-heading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.reservation-table-heading p {
+    margin: 5px 0 0;
+    color: #9292a7;
+    font-size: 10px;
+}
+
+.reservation-person {
+    display: block;
+    color: white;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.reservation-date {
+    display: block;
+    margin-top: 5px;
+    color: #9292a7;
+    font-size: 10px;
+}
+
+.reservation-amount {
+    color: #75c4ff !important;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.reservation-status {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.reservation-pending {
+    background: rgba(255,155,66,.12);
+    color: #ffbd7e;
+}
+
+.reservation-confirmed {
+    background: rgba(57,217,154,.12);
+    color: #72e9b7;
+}
+
+.reservation-cancelled {
+    background: rgba(255,99,120,.12);
+    color: #ff91a0;
+}
+
+.reservation-payment {
+    display: block;
+    margin-top: 6px;
+    color: #9999ad;
+    font-size: 10px;
+}
+
+.reservation-cancel {
+    padding: 8px 11px;
+    border: 1px solid rgba(255,99,120,.25);
+    border-radius: 8px;
+    background: rgba(255,99,120,.10);
+    color: #ff9daa;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.reservation-cancel:hover {
+    background: #d94360;
+    color: white;
+}
+
+.reservation-empty {
+    padding: 40px 15px !important;
+    color: #9999ad !important;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .reservation-filters {
+        padding: 13px;
+    }
+
+    .filter-search,
+    .filter-status {
+        min-width: 100%;
+    }
+}
+</style>
+
+<header class="page-heading">
+
+    <div>
+        <p class="page-eyebrow">GESTION DES PARTICIPANTS</p>
+        <h1 class="page-title">Réservations</h1>
+        <p class="page-description">
+            Consulte et contrôle toutes les réservations de HOLI COLOR.
+        </p>
+    </div>
+
+    <div class="reservation-count">
+        {{ reservations|length }} résultat(s)
+    </div>
+
+</header>
+
+<form method="get" class="reservation-filters">
+
+    <div class="filter-search admin-form-group">
+        <label for="reservation-search">Rechercher un participant</label>
+        <input
+            class="admin-input"
+            type="search"
+            id="reservation-search"
+            name="q"
+            value="{{ recherche }}"
+            placeholder="Nom complet ou WhatsApp..."
+        >
+    </div>
+
+    <div class="filter-status admin-form-group">
+        <label for="reservation-status">État de la réservation</label>
+
+        <select
+            class="admin-select"
+            id="reservation-status"
+            name="statut"
+        >
+            <option value="">Tous les états</option>
+            <option value="en_attente" {% if statut_filtre == "en_attente" %}selected{% endif %}>
+                En attente
+            </option>
+            <option value="confirmee" {% if statut_filtre == "confirmee" %}selected{% endif %}>
+                Confirmée
+            </option>
+            <option value="annulee" {% if statut_filtre == "annulee" %}selected{% endif %}>
+                Annulée
+            </option>
+        </select>
+    </div>
+
+    <button type="submit" class="admin-button">
+        Rechercher
+    </button>
+
+    <a href="{% url 'billetterie:reservations' %}" class="admin-button admin-button-secondary">
+        Réinitialiser
+    </a>
+
+</form>
+
+<section class="reservation-table-card">
+
+    <div class="reservation-table-heading">
+        <div>
+            <h2>Liste des participants</h2>
+            <p>Informations et état des réservations</p>
+        </div>
+    </div>
+
+    <div class="admin-table-wrap">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Participant</th>
+                    <th>WhatsApp</th>
+                    <th>Adresse</th>
+                    <th>Billet</th>
+                    <th>Montant</th>
+                    <th>Paiement</th>
+                    <th>Réservation</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in reservations %}
+
+                <tr>
+
+                    <td>
+                        <strong class="reservation-person">
+                            {{ r.nom_complet }}
+                        </strong>
+
+                        <small class="reservation-date">
+                            {{ r.date_reservation|date:"d/m/Y à H:i" }}
+                        </small>
+                    </td>
+
+                    <td>{{ r.whatsapp }}</td>
+
+                    <td>{{ r.adresse|truncatechars:35 }}</td>
+
+                    <td>
+                        {{ r.get_type_billet_display }}
+                        <small class="reservation-payment">
+                            {{ r.nombre_places }} place(s)
+                        </small>
+                    </td>
+
+                    <td class="reservation-amount">
+                        {{ r.montant }} $
+                    </td>
+
+                    <td>
+                        {% if r.paiement.statut == "confirme" %}
+                            <span class="reservation-status reservation-confirmed">
+                                Confirmé
+                            </span>
+                        {% elif r.paiement.statut == "refuse" %}
+                            <span class="reservation-status reservation-cancelled">
+                                Refusé
+                            </span>
+                        {% else %}
+                            <span class="reservation-status reservation-pending">
+                                En attente
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if r.statut == "confirmee" %}
+                            <span class="reservation-status reservation-confirmed">
+                                Confirmée
+                            </span>
+                        {% elif r.statut == "annulee" %}
+                            <span class="reservation-status reservation-cancelled">
+                                Annulée
+                            </span>
+                        {% else %}
+                            <span class="reservation-status reservation-pending">
+                                En attente
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if r.statut != "annulee" %}
+
+                            <form
+                                method="post"
+                                action="{% url 'billetterie:annuler_reservation' r.numero %}"
+                                onsubmit="return confirm('Veux-tu vraiment annuler cette réservation ?');"
+                            >
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="reservation-cancel"
+                                >
+                                    Annuler
+                                </button>
+                            </form>
+
+                        {% else %}
+                            <span style="color:#85859a;">—</span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="reservation-empty">
+                        Aucune réservation trouvée.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

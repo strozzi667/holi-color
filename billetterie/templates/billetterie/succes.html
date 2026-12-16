@@ -1,0 +1,369 @@
+{% extends "billetterie/base.html" %}
+
+{% block title %}Réservation réussie — HOLI COLOR{% endblock %}
+
+{% block content %}
+<style>
+.success-page {
+    --pink: #ff398b;
+    --purple: #9747ff;
+    --blue: #328bff;
+    --muted: #a6a6b7;
+    --border: rgba(255,255,255,.10);
+
+    min-height: 85vh;
+    padding: 45px 16px 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,57,139,.14), transparent 32%),
+        radial-gradient(circle at 90% 90%, rgba(151,71,255,.16), transparent 32%),
+        #0b0b12;
+}
+
+.success-container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+.success-card {
+    background: rgba(23,23,34,.96);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.35);
+    text-align: center;
+}
+
+.success-icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 23px;
+    color: white;
+    font-size: 35px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #20c978, #10a879);
+    box-shadow: 0 0 35px rgba(32,201,120,.25);
+}
+
+.success-label {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: rgba(42,211,125,.10);
+    border: 1px solid rgba(42,211,125,.25);
+    color: #8df0b9;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.success-card h1 {
+    color: white;
+    font-size: clamp(27px, 5vw, 38px);
+    font-weight: 950;
+    letter-spacing: -1px;
+    margin: 0 0 13px;
+}
+
+.success-card h1 span {
+    background: linear-gradient(100deg, var(--pink), var(--purple), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.success-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 auto 28px;
+    max-width: 460px;
+}
+
+.success-details {
+    text-align: left;
+    background: #10101a;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.success-details-title {
+    color: #c49aff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.success-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.success-row:last-child {
+    border-bottom: 0;
+}
+
+.success-row span {
+    color: var(--muted);
+}
+
+.success-row strong {
+    color: white;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.personal-code {
+    margin: 25px 0;
+    padding: 22px;
+    border-radius: 17px;
+    border: 1px solid rgba(151,71,255,.3);
+    background: rgba(151,71,255,.09);
+}
+
+.personal-code p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0 0 13px;
+}
+
+.personal-code strong {
+    display: block;
+    color: white;
+    font-size: clamp(19px, 5vw, 27px);
+    letter-spacing: 3px;
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+}
+
+.copy-code {
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.06);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.success-notice {
+    background: rgba(50,139,255,.08);
+    border: 1px solid rgba(50,139,255,.20);
+    border-radius: 13px;
+    padding: 16px;
+    text-align: left;
+    margin: 20px 0;
+}
+
+.success-notice strong {
+    display: block;
+    color: #9bc8ff;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.success-notice p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.success-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.success-button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    transition: .2s;
+}
+
+.success-button.primary {
+    color: white;
+    background: linear-gradient(110deg, var(--pink), var(--purple), var(--blue));
+}
+
+.success-button.secondary {
+    color: #d3c3ff;
+    border: 1px solid rgba(151,71,255,.3);
+    background: rgba(151,71,255,.08);
+}
+
+.success-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.success-footer {
+    color: #77778b;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+@media(max-width: 550px) {
+    .success-page {
+        padding: 25px 12px 45px;
+    }
+
+    .success-card {
+        padding: 23px 16px;
+        border-radius: 19px;
+    }
+
+    .success-details {
+        padding: 16px;
+    }
+}
+</style>
+
+<section class="success-page">
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <span class="success-label">RÉSERVATION ENREGISTRÉE</span>
+
+        <h1>Félicitations <span>{{ reservation.nom_complet }}</span> !</h1>
+
+        <p class="success-description">
+            Ta demande de réservation pour HOLI COLOR — 3ᵉ ÉDITION
+            a bien été enregistrée. Conserve précieusement tes informations.
+        </p>
+
+        <div class="success-details">
+
+            <div class="success-details-title">
+                RÉCAPITULATIF DE TA RÉSERVATION
+            </div>
+
+            <div class="success-row">
+                <span>Participant</span>
+                <strong>{{ reservation.nom_complet }}</strong>
+            </div>
+
+            <div class="success-row">
+                <span>Type de billet</span>
+                <strong>{{ reservation.get_type_billet_display }}</strong>
+            </div>
+
+            <div class="success-row">
+                <span>Montant</span>
+                <strong>{{ reservation.montant }} USD</strong>
+            </div>
+
+            <div class="success-row">
+                <span>WhatsApp</span>
+                <strong>{{ reservation.whatsapp }}</strong>
+            </div>
+
+            <div class="success-row">
+                <span>Référence</span>
+                <strong>{{ reservation.numero }}</strong>
+            </div>
+
+            <div class="success-row">
+                <span>Statut</span>
+                <strong>En attente de confirmation</strong>
+            </div>
+
+        </div>
+
+        <div class="personal-code">
+
+            <p>
+                TON CODE PERSONNEL<br>
+                Garde ce code pour retrouver ta réservation.
+            </p>
+
+            <strong id="personal-code">{{ code }}</strong>
+
+            <button class="copy-code" type="button" id="copy-code">
+                COPIER MON CODE
+            </button>
+
+        </div>
+
+        <div class="success-notice">
+            <strong>IMPORTANT — CONSERVE TES INFORMATIONS</strong>
+            <p>
+                Pour retrouver ton espace participant, tu auras besoin
+                de ton numéro WhatsApp et de ton code personnel.
+                Ta réservation ne constitue pas encore une confirmation
+                de paiement.
+            </p>
+        </div>
+
+        <div class="success-actions">
+
+            <a href="{% url 'billetterie:retrouver' %}"
+               class="success-button primary">
+                RETROUVER MON BILLET →
+            </a>
+
+            <a href="{% url 'billetterie:accueil' %}"
+               class="success-button secondary">
+                RETOUR À L'ACCUEIL
+            </a>
+
+        </div>
+
+        <p class="success-footer">
+            HOLI COLOR — 3ᵉ ÉDITION<br>
+            Organisé par l'ÉQUIPE 667.<br>
+            Connecte-toi à la couleur, célèbre la vie !
+        </p>
+
+    </div>
+</div>
+</section>
+
+<script>
+(function () {
+    const button = document.getElementById("copy-code");
+    const code = document.getElementById("personal-code");
+
+    if (!button || !code) return;
+
+    button.addEventListener("click", async function () {
+        const value = code.textContent.trim();
+
+        try {
+            await navigator.clipboard.writeText(value);
+            button.textContent = "CODE COPIÉ ✓";
+        } catch (error) {
+            button.textContent = "Sélectionne et copie le code";
+        }
+    });
+})();
+</script>
+{% endblock %}

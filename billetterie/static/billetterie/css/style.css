@@ -1,0 +1,1922 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap');
+
+/* =====================================================
+   HOLI COLOR — 3e ÉDITION
+   Feuille de style principale
+===================================================== */
+
+:root {
+    --bg: #080b14;
+    --bg-soft: #0d1220;
+    --surface: #111827;
+    --surface-light: #172033;
+    --text: #f5f7ff;
+    --muted: #a0a8ba;
+    --line: rgba(255,255,255,.10);
+
+    --blue: #28a9ff;
+    --cyan: #35e0e5;
+    --pink: #ff4fa3;
+    --purple: #a879ff;
+    --orange: #ff9b45;
+
+    --radius: 18px;
+    --shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.site-header {
+    width: 100%;
+    min-height: 78px;
+    padding: 14px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,20,.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg,var(--blue),var(--purple),var(--pink));
+    font-size: 15px;
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.main-nav a {
+    color: #c4cada;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.main-nav a:hover {
+    color: var(--cyan);
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: white;
+    background: var(--surface);
+}
+
+.theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+/* =====================================================
+   ACCUEIL — HERO
+===================================================== */
+
+.home-page {
+    width: 100%;
+}
+
+.holi-hero {
+    min-height: 680px;
+    height: min(780px, calc(100vh - 78px));
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    overflow: hidden;
+    background-color: #101625;
+    background-size: cover;
+    background-position: center;
+}
+
+.holi-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg,rgba(5,8,17,.96) 0%,rgba(5,8,17,.83) 42%,rgba(5,8,17,.25) 100%),
+        linear-gradient(0deg,rgba(5,8,17,.65),transparent 45%);
+}
+
+.holi-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 75% 35%,rgba(42,169,255,.14),transparent 35%);
+}
+
+.hero-content {
+    width: min(650px,100%);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label,
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.hero-label::before,
+.section-tag::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: var(--pink);
+}
+
+.hero-content h1 {
+    margin-top: 25px;
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(75px,11vw,145px);
+    font-weight: 900;
+    line-height: .82;
+    letter-spacing: -8px;
+}
+
+.hero-content h1 span {
+    color: transparent;
+    -webkit-text-stroke: 2px white;
+}
+
+.hero-line {
+    width: 90px;
+    height: 5px;
+    margin: 30px 0 13px;
+    border-radius: 10px;
+    background: linear-gradient(90deg,var(--blue),var(--pink),var(--orange));
+}
+
+.hero-edition {
+    font-family: 'Manrope',sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 7px;
+}
+
+.hero-description {
+    max-width: 500px;
+    margin-top: 22px;
+    color: #d0d5e2;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.holi-button {
+    min-height: 54px;
+    padding: 0 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(100deg,#168ff2,#7a57e8,#e94d9c);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 35px rgba(69,117,255,.22);
+    transition: .3s;
+}
+
+.holi-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(69,117,255,.4);
+}
+
+.holi-button span {
+    font-size: 19px;
+}
+
+.holi-link {
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.holi-link:hover {
+    color: var(--cyan);
+}
+
+.hero-side-text {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    writing-mode: vertical-rl;
+    color: rgba(255,255,255,.6);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 54px;
+    padding: 12px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(5,8,17,.68);
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.hero-bottom span {
+    color: #dce2ef;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   INTRODUCTION
+===================================================== */
+
+.holi-intro {
+    padding: 110px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--bg);
+}
+
+.intro-heading h2,
+.tickets-heading h2 {
+    max-width: 540px;
+    margin-top: 20px;
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(34px,4vw,54px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.intro-heading h2 span,
+.tickets-heading h2 span {
+    color: var(--cyan);
+}
+
+.intro-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.intro-description p + p {
+    margin-top: 15px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* =====================================================
+   TARIFS SUR L'ACCUEIL
+===================================================== */
+
+.holi-tickets {
+    padding: 100px 10%;
+    background: #0c1220;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.tickets-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.tickets-heading > p {
+    max-width: 370px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.holi-ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 25px;
+}
+
+.holi-ticket {
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg,#141d30,#0e1422);
+    transition: .3s;
+}
+
+.holi-ticket:hover {
+    transform: translateY(-6px);
+    border-color: rgba(53,224,229,.5);
+}
+
+.ticket-highlight {
+    border-color: rgba(168,121,255,.5);
+    background: linear-gradient(145deg,#211a39,#111728);
+}
+
+.ticket-number {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.ticket-highlight .ticket-number {
+    color: var(--pink);
+}
+
+.holi-ticket h3 {
+    margin-top: 22px;
+    font-family: 'Manrope',sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.ticket-price {
+    margin-top: 12px;
+    font-family: 'Manrope',sans-serif;
+    font-size: 66px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.ticket-price small {
+    font-size: 24px;
+    color: var(--cyan);
+}
+
+.ticket-separator {
+    height: 1px;
+    margin: 24px 0;
+    background: var(--line);
+}
+
+.holi-ticket p {
+    margin: 9px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.holi-ticket > a {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.ticket-highlight > a {
+    color: var(--pink);
+}
+
+.limited-notice {
+    margin-top: 30px;
+    padding: 22px 25px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid rgba(255,155,69,.25);
+    border-radius: 12px;
+    background: rgba(255,155,69,.06);
+}
+
+.notice-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #17100a;
+    background: var(--orange);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.limited-notice strong {
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.limited-notice p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================================
+   ÉQUIPE 667
+===================================================== */
+
+.holi-about {
+    min-height: 570px;
+    padding: 100px 10%;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    align-items: center;
+    gap: 60px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 50%,rgba(40,169,255,.12),transparent 35%),
+        var(--bg);
+}
+
+.about-number {
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(130px,22vw,270px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -18px;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(53,224,229,.6);
+}
+
+.about-content h2 {
+    margin: 20px 0;
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(38px,5vw,65px);
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.about-content h2 span {
+    color: var(--pink);
+}
+
+.about-content p {
+    max-width: 550px;
+    margin: 13px 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.about-content > strong {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   APPEL FINAL
+===================================================== */
+
+.holi-final {
+    padding: 100px 20px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center,rgba(104,76,220,.16),transparent 60%),
+        #0c1220;
+    border-top: 1px solid var(--line);
+}
+
+.holi-final h2 {
+    margin: 20px 0 30px;
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(38px,6vw,70px);
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+/* =====================================================
+   FORMULAIRES GÉNÉRAUX
+   Réservations et pages spéciales exclues.
+===================================================== */
+
+.form-container,
+.auth-container,
+.content-card {
+    width: min(760px,92%);
+    margin: 65px auto;
+    padding: 35px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.form-container h1,
+.auth-container h1,
+.content-card h1 {
+    margin-bottom: 25px;
+    font-family: 'Manrope',sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.form-container form p,
+.auth-container form p,
+.content-card form p {
+    margin-bottom: 18px;
+}
+
+.form-container form label,
+.auth-container form label,
+.content-card form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #dce2ef;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea,
+.auth-container input,
+.auth-container select,
+.auth-container textarea,
+.content-card input,
+.content-card select,
+.content-card textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 9px;
+    outline: none;
+    color: white;
+    background: #0b1220;
+    transition: .2s;
+}
+
+.form-container textarea,
+.auth-container textarea,
+.content-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus,
+.auth-container input:focus,
+.auth-container select:focus,
+.auth-container textarea:focus,
+.content-card input:focus,
+.content-card select:focus,
+.content-card textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(40,169,255,.12);
+}
+
+.form-container input::placeholder,
+.form-container textarea::placeholder,
+.auth-container input::placeholder,
+.auth-container textarea::placeholder,
+.content-card input::placeholder,
+.content-card textarea::placeholder {
+    color: #68748b;
+}
+
+.form-container select option,
+.auth-container select option,
+.content-card select option {
+    background: #111827;
+    color: white;
+}
+
+.form-container button,
+.auth-container button,
+.content-card button,
+.btn {
+    min-height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(100deg,#168ff2,#7957e8);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    transition: .25s;
+}
+
+.form-container button:hover,
+.auth-container button:hover,
+.content-card button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* =====================================================
+   RÉSERVATION — PAGE PRINCIPALE
+===================================================== */
+
+.reservation-modern {
+    --r-bg: #080b14;
+    --r-card: #111827;
+    --r-line: rgba(255,255,255,.10);
+    --r-muted: #a0a8ba;
+    --r-cyan: #35e0e5;
+    --r-pink: #ff4fa3;
+    --r-purple: #a879ff;
+    --r-orange: #ff9b45;
+
+    width: 100%;
+    min-height: 85vh;
+    padding: 55px 22px 85px;
+    color: #f5f7ff;
+    background:
+        radial-gradient(ellipse at 8% 12%,rgba(40,169,255,.14),transparent 35%),
+        radial-gradient(ellipse at 95% 55%,rgba(255,79,163,.12),transparent 35%),
+        var(--r-bg);
+}
+
+.reservation-modern .reservation-container {
+    width: min(1120px,100%);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.reservation-header {
+    margin-bottom: 35px;
+}
+
+.reservation-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 30px;
+    color: #a0a8ba;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.reservation-back:hover {
+    color: var(--r-cyan);
+}
+
+.reservation-label {
+    display: inline-flex;
+    padding: 8px 14px;
+    border: 1px solid rgba(53,224,229,.3);
+    border-radius: 30px;
+    color: var(--r-cyan);
+    background: rgba(53,224,229,.07);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.reservation-header h1 {
+    margin: 20px 0 12px;
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(40px,6vw,68px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.reservation-header h1 span {
+    background: linear-gradient(90deg,var(--r-cyan),var(--r-purple),var(--r-pink),var(--r-orange));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.reservation-header > p {
+    max-width: 520px;
+    color: var(--r-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.reservation-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.5fr) minmax(270px,.8fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.reservation-card,
+.reservation-tarifs,
+.reservation-limite {
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+    background: #111827;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.reservation-card {
+    min-width: 0;
+    padding: 32px;
+}
+
+.reservation-card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.reservation-number,
+.tarif-heading {
+    color: var(--r-cyan);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.reservation-card-title h2 {
+    margin: 10px 0 6px;
+    font-family: 'Manrope',sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.reservation-card-title p {
+    margin: 0;
+    color: var(--r-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.reservation-symbol {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--r-pink);
+    background: rgba(255,79,163,.12);
+    font-size: 25px;
+}
+
+/* Champs */
+
+.reservation-form {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+}
+
+.reservation-form .reservation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.reservation-form .reservation-field label {
+    display: block;
+    margin: 0;
+    color: #e8edf6;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.reservation-form .reservation-field label span {
+    color: var(--r-pink);
+}
+
+.reservation-form .reservation-field input,
+.reservation-form .reservation-field select,
+.reservation-form .reservation-field textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 14px 15px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 10px;
+    outline: none;
+    color: #fff;
+    background: #0b1220;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 13px;
+    transition: border-color .2s,box-shadow .2s,background .2s;
+}
+
+.reservation-form .reservation-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.reservation-form .reservation-field select {
+    color-scheme: dark;
+}
+
+.reservation-form .reservation-field input::placeholder,
+.reservation-form .reservation-field textarea::placeholder {
+    color: #68748b;
+}
+
+.reservation-form .reservation-field input:focus,
+.reservation-form .reservation-field select:focus,
+.reservation-form .reservation-field textarea:focus {
+    border-color: var(--r-cyan);
+    background: #0e1726;
+    box-shadow: 0 0 0 3px rgba(53,224,229,.12);
+}
+
+.reservation-form .reservation-field input[type="checkbox"],
+.reservation-form .reservation-field input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--r-pink);
+}
+
+.reservation-help {
+    color: #8995a8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.reservation-error {
+    color: #ff7589;
+    font-size: 11px;
+}
+
+/* Erreurs */
+
+.reservation-errors {
+    padding: 14px;
+    border: 1px solid rgba(255,79,100,.3);
+    border-radius: 10px;
+    color: #ff8999;
+    background: rgba(255,79,100,.08);
+    font-size: 12px;
+}
+
+.reservation-errors ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* Information WhatsApp */
+
+.reservation-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid rgba(53,224,229,.2);
+    border-radius: 11px;
+    background: rgba(53,224,229,.06);
+}
+
+.reservation-info > span {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--r-cyan);
+    border-radius: 50%;
+    color: var(--r-cyan);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.reservation-info p {
+    margin: 0;
+    color: #b8c2d2;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Bouton de réservation */
+
+.reservation-form button.reservation-submit {
+    width: 100%;
+    min-height: 56px;
+    margin: 0;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 0;
+    border-radius: 10px;
+    color: #080b14;
+    background: linear-gradient(100deg,#28a9ff,#a879ff 55%,#ff4fa3);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.reservation-form button.reservation-submit:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+    box-shadow: 0 12px 30px rgba(255,79,163,.2);
+}
+
+.reservation-submit .submit-arrow {
+    font-size: 22px;
+}
+
+.reservation-form .reservation-legal {
+    margin: -5px 0 0;
+    color: #8993a5;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* =====================================================
+   PANNEAU LATÉRAL DE RÉSERVATION
+===================================================== */
+
+.reservation-aside {
+    display: grid;
+    gap: 17px;
+    min-width: 0;
+}
+
+/* Visuel événement */
+
+.reservation-promo {
+    position: relative;
+    min-height: 230px;
+    padding: 21px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 15% 70%,rgba(40,169,255,.6),transparent 35%),
+        radial-gradient(circle at 90% 20%,rgba(255,79,163,.65),transparent 37%),
+        radial-gradient(circle at 55% 95%,rgba(255,155,69,.35),transparent 35%),
+        linear-gradient(135deg,#171936,#0b1221);
+}
+
+.promo-top,
+.promo-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.promo-top {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.promo-top span:last-child {
+    color: var(--r-cyan);
+    font-size: 23px;
+}
+
+.promo-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 0;
+}
+
+.promo-small,
+.promo-edition {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.promo-small {
+    color: var(--r-cyan);
+}
+
+.promo-center strong {
+    margin: 8px 0;
+    font-family: 'Manrope',sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: .85;
+    letter-spacing: -3px;
+    text-align: center;
+}
+
+.promo-edition {
+    color: #ff9bc9;
+}
+
+.promo-bottom {
+    color: #d0d5e2;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* Tarifs */
+
+.reservation-tarifs {
+    padding: 23px;
+}
+
+.reservation-tarifs h3 {
+    margin: 9px 0 18px;
+    font-family: 'Manrope',sans-serif;
+    font-size: 19px;
+}
+
+.tarif-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255,255,255,.09);
+}
+
+.tarif-item > div:first-child {
+    display: grid;
+    gap: 5px;
+}
+
+.tarif-item > div:first-child strong {
+    font-size: 12px;
+}
+
+.tarif-item > div:first-child small {
+    color: #a0a8ba;
+    font-size: 10px;
+}
+
+.tarif-price {
+    color: var(--r-cyan);
+    font-size: 25px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.tarif-price small {
+    font-size: 10px;
+}
+
+.tarif-couple .tarif-price {
+    color: var(--r-pink);
+}
+
+.tarif-badge {
+    display: table;
+    margin-top: 3px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    color: #ff80bb;
+    background: rgba(255,79,163,.1);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* Limite de 50 places */
+
+.reservation-limite {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+}
+
+.limite-number {
+    color: var(--r-pink);
+    font-family: 'Manrope',sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+}
+
+.reservation-limite strong {
+    font-size: 12px;
+}
+
+.reservation-limite p {
+    margin: 5px 0 0;
+    color: #a0a8ba;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   PAGE RETROUVER MON BILLET
+===================================================== */
+
+.booking-page {
+    min-height: 85vh;
+    padding: 45px 22px 75px;
+    color: #f5f7ff;
+    background:
+        radial-gradient(ellipse at 10% 10%,rgba(120,75,255,.13),transparent 35%),
+        radial-gradient(ellipse at 90% 55%,rgba(255,60,172,.09),transparent 32%),
+        #080b14;
+}
+
+.lookup-container {
+    width: min(900px,100%);
+    margin: 0 auto;
+}
+
+.lookup-card {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 22px;
+    background: #111827;
+    box-shadow: 0 25px 80px rgba(0,0,0,.3);
+}
+
+.lookup-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 490px;
+    padding: 42px 32px;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(53,224,229,.3),transparent 35%),
+        radial-gradient(circle at 90% 75%,rgba(255,79,163,.35),transparent 38%),
+        linear-gradient(145deg,#171936,#0c1120);
+}
+
+.lookup-glow {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.lookup-glow-one {
+    top: 10%;
+    right: -60px;
+    background: var(--cyan);
+    opacity: .35;
+}
+
+.lookup-glow-two {
+    bottom: 5%;
+    left: -60px;
+    background: var(--pink);
+    opacity: .35;
+}
+
+.lookup-ticket-icon {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(33,212,253,.3);
+    border-radius: 20px;
+    color: var(--cyan);
+    background: rgba(33,212,253,.1);
+}
+
+.lookup-ticket-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.lookup-overline {
+    position: relative;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.lookup-visual h1 {
+    position: relative;
+    margin: 15px 0;
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(36px,5vw,53px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+    font-weight: 950;
+}
+
+.lookup-visual h1 span {
+    background: linear-gradient(90deg,var(--cyan),var(--pink),var(--orange));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lookup-visual > p {
+    position: relative;
+    max-width: 280px;
+    color: #b4bfd0;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.lookup-decoration {
+    position: relative;
+    display: flex;
+    gap: 7px;
+    margin-top: 28px;
+}
+
+.lookup-decoration span {
+    width: 30px;
+    height: 5px;
+    border-radius: 10px;
+    background: var(--cyan);
+}
+
+.lookup-decoration span:nth-child(2) {
+    background: var(--pink);
+}
+
+.lookup-decoration span:nth-child(3) {
+    background: var(--purple);
+}
+
+.lookup-decoration span:nth-child(4) {
+    background: var(--orange);
+}
+
+.lookup-form-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 42px 35px;
+}
+
+.lookup-form-heading {
+    margin-bottom: 27px;
+}
+
+.lookup-form-heading h2 {
+    margin: 9px 0 7px;
+    font-size: 22px;
+    font-weight: 850;
+}
+
+.lookup-form-heading p {
+    margin: 0;
+    color: #a0a8ba;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.lookup-form {
+    display: grid;
+    gap: 19px;
+    width: 100%;
+}
+
+.lookup-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e8edf6;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.lookup-form input {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 10px;
+    outline: none;
+    color: white;
+    background: #0b1220;
+    font-size: 13px;
+}
+
+.lookup-form input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(53,224,229,.12);
+}
+
+.lookup-form button {
+    width: 100%;
+    min-height: 53px;
+    border: 0;
+    border-radius: 10px;
+    color: #080b14;
+    background: linear-gradient(100deg,#28a9ff,#a879ff,#ff4fa3);
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.lookup-form button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.lookup-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 13px;
+    border: 1px solid rgba(53,224,229,.15);
+    border-radius: 11px;
+    background: rgba(53,224,229,.05);
+}
+
+.lookup-help-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.lookup-help p {
+    margin: 0;
+    color: #aeb9ca;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.lookup-bottom {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.09);
+    color: #a0a8ba;
+    font-size: 11px;
+    text-align: center;
+}
+
+.lookup-bottom a {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+.lookup-bottom a:hover {
+    color: var(--pink);
+}
+
+/* =====================================================
+   TABLEAUX ET ESPACES
+===================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+th,
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: var(--cyan);
+    background: var(--surface-light);
+    font-weight: 800;
+}
+
+td {
+    color: #d1d7e5;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.messages {
+    width: min(1100px,92%);
+    margin: 20px auto;
+}
+
+.message {
+    margin-bottom: 10px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: white;
+    background: var(--surface);
+    font-size: 13px;
+}
+
+.message.success {
+    border-color: rgba(53,224,229,.4);
+}
+
+.message.error {
+    border-color: rgba(255,79,163,.5);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.site-footer {
+    min-height: 100px;
+    padding: 25px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    background: #070a12;
+}
+
+.site-footer div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.site-footer strong {
+    font-family: 'Manrope',sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.site-footer span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =====================================================
+   RESPONSIVE — TABLETTE
+===================================================== */
+
+@media (max-width: 900px) {
+    .site-header {
+        padding: 13px 5%;
+    }
+
+    .holi-hero {
+        min-height: 620px;
+        padding: 70px 7%;
+    }
+
+    .holi-intro,
+    .holi-tickets,
+    .holi-about {
+        padding: 80px 7%;
+    }
+
+    .holi-intro {
+        gap: 40px;
+    }
+
+    .tickets-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .about-number {
+        font-size: 160px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE — RÉSERVATION ET BILLETS
+===================================================== */
+
+@media (max-width: 800px) {
+    .reservation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-aside {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reservation-promo {
+        grid-column: 1 / -1;
+    }
+
+    .lookup-card {
+        grid-template-columns: 1fr;
+    }
+
+    .lookup-visual {
+        min-height: 280px;
+        padding: 30px;
+    }
+
+    .lookup-ticket-icon {
+        width: 55px;
+        height: 55px;
+        margin-bottom: 20px;
+    }
+
+    .lookup-ticket-icon svg {
+        width: 33px;
+        height: 33px;
+    }
+
+    .lookup-visual h1 {
+        font-size: 42px;
+    }
+
+    .lookup-visual > p {
+        max-width: 450px;
+    }
+
+    .lookup-form-area {
+        padding: 32px;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-side {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+    .site-header {
+        min-height: 68px;
+        padding: 10px 4%;
+        gap: 10px;
+    }
+
+    .brand {
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .brand-mark {
+        width: 37px;
+        height: 37px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+
+    .brand small {
+        font-size: 8px;
+    }
+
+    .main-nav {
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+    .theme-toggle {
+        width: 35px;
+        height: 35px;
+        flex: 0 0 35px;
+    }
+
+    .holi-hero {
+        min-height: 650px;
+        height: auto;
+        padding: 90px 7% 100px;
+        background-position: 60% center;
+    }
+
+    .holi-hero::before {
+        background: linear-gradient(90deg,rgba(5,8,17,.94),rgba(5,8,17,.62));
+    }
+
+    .hero-content h1 {
+        font-size: clamp(72px,18vw,105px);
+        letter-spacing: -5px;
+    }
+
+    .hero-edition {
+        font-size: 15px;
+        letter-spacing: 5px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero-side-text {
+        display: none;
+    }
+
+    .hero-bottom {
+        padding: 12px 5%;
+        gap: 8px;
+    }
+
+    .hero-bottom span {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    .holi-intro,
+    .holi-tickets,
+    .holi-about {
+        padding: 65px 7%;
+    }
+
+    .holi-intro {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .intro-heading h2,
+    .tickets-heading h2 {
+        font-size: 36px;
+    }
+
+    .holi-ticket-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .holi-ticket {
+        padding: 27px;
+    }
+
+    .ticket-price {
+        font-size: 56px;
+    }
+
+    .limited-notice {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .holi-about {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .about-number {
+        font-size: 115px;
+        letter-spacing: -8px;
+    }
+
+    .about-content h2 {
+        font-size: 43px;
+    }
+
+    .holi-final {
+        padding: 75px 7%;
+    }
+
+    .form-container,
+    .auth-container,
+    .content-card {
+        margin: 35px auto;
+        padding: 23px 18px;
+    }
+
+    .reservation-modern {
+        padding: 30px 13px 50px;
+    }
+
+    .reservation-header h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .reservation-card {
+        padding: 22px 16px;
+    }
+
+    .reservation-card-title h2 {
+        font-size: 19px;
+    }
+
+    .reservation-aside {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-promo {
+        grid-column: auto;
+    }
+
+    .reservation-form button.reservation-submit {
+        min-height: 52px;
+        font-size: 12px;
+    }
+
+    .booking-page {
+        padding: 28px 14px 50px;
+    }
+
+    .booking-side {
+        grid-template-columns: 1fr;
+    }
+
+    .lookup-visual {
+        min-height: 260px;
+        padding: 25px 22px;
+    }
+
+    .lookup-form-area {
+        padding: 27px 19px;
+    }
+
+    .lookup-visual h1 {
+        font-size: 39px;
+    }
+
+    .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px 6%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* =====================================================
+   PETITS ÉCRANS
+===================================================== */
+
+@media (max-width: 380px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding: 7px 0;
+    }
+
+    .reservation-card {
+        padding: 19px 13px;
+    }
+
+    .reservation-header h1 {
+        font-size: 37px;
+    }
+
+    .reservation-form button.reservation-submit {
+        padding: 0 13px;
+        font-size: 11px;
+    }
+
+    .promo-center strong {
+        font-size: 40px;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITÉ
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

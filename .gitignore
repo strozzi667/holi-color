@@ -1,0 +1,7 @@
+env/
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+media/
+billets/qr_codes/

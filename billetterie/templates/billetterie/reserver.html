@@ -1,0 +1,892 @@
+{% extends "billetterie/base.html" %}
+
+{% block title %}Réserver mon billet — HOLI COLOR{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==================================================
+   HOLI COLOR — DESIGN AUTONOME DE RÉSERVATION
+   ================================================== */
+
+.booking-page,
+.booking-page * {
+    box-sizing: border-box;
+}
+
+.booking-page {
+    --pink: #ff399b;
+    --purple: #9147ff;
+    --blue: #397bff;
+    --orange: #ff8a32;
+    --cyan: #36d9ff;
+
+    min-height: 100vh;
+    padding: 55px 20px 85px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(145,71,255,.19), transparent 35%),
+        radial-gradient(ellipse at 95% 75%, rgba(255,57,155,.13), transparent 35%),
+        #09090e;
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.booking-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.booking-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 38px;
+    color: #b7b7c7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.booking-back span {
+    color: var(--pink);
+    font-size: 23px;
+}
+
+.booking-back:hover {
+    color: white;
+    transform: translateX(-4px);
+}
+
+/* EN-TÊTE */
+
+.booking-heading {
+    max-width: 650px;
+    margin-bottom: 42px;
+}
+
+.booking-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50px;
+    background: rgba(255,255,255,.045);
+    color: #e0d9ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.booking-tag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 14px var(--pink);
+}
+
+.booking-heading h1 {
+    margin: 22px 0 14px;
+    color: #fff;
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: .99;
+    font-weight: 900;
+    letter-spacing: -2.5px;
+}
+
+.booking-heading h1 span {
+    color: transparent;
+    background: linear-gradient(100deg, #ff399b, #a45aff, #36bfff);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.booking-heading > p {
+    max-width: 470px;
+    color: #aaaaba;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* DISPOSITION */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.booking-form-column {
+    min-width: 0;
+}
+
+/* CARTE FORMULAIRE */
+
+.booking-card {
+    padding: 34px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 23px;
+    background: linear-gradient(145deg, #171720, #101018);
+    box-shadow: 0 25px 70px rgba(0,0,0,.32);
+}
+
+.booking-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 27px;
+    margin-bottom: 27px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.booking-step {
+    color: #ff6db5;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.booking-card-heading h2 {
+    margin: 8px 0 5px;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.booking-card-heading p {
+    color: #9999aa;
+    font-size: 13px;
+}
+
+.booking-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,62,157,.3);
+    border-radius: 15px;
+    background: rgba(255,62,157,.1);
+    color: #ff66b1;
+    font-size: 24px;
+}
+
+/* CHAMPS DJANGO */
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.booking-field label {
+    color: #e8e8f0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.required-star {
+    color: #ff4f9f;
+    margin-left: 3px;
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+    width: 100%;
+    min-height: 53px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 11px;
+    outline: none;
+    background: #0d0d15;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.booking-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.booking-field input::placeholder,
+.booking-field textarea::placeholder {
+    color: #6e6e7e;
+}
+
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+    border-color: var(--purple);
+    background: #12121d;
+    box-shadow: 0 0 0 4px rgba(145,71,255,.13);
+}
+
+.booking-field select option {
+    background: #15151e;
+    color: white;
+}
+
+.booking-field input[type="checkbox"],
+.booking-field input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--pink);
+}
+
+.field-help {
+    color: #9696a8;
+    font-size: 12px;
+}
+
+.field-error {
+    display: block;
+    color: #ff7899;
+    font-size: 12px;
+}
+
+.form-errors {
+    padding: 13px 16px;
+    border: 1px solid rgba(255,70,110,.3);
+    border-radius: 11px;
+    background: rgba(255,70,110,.09);
+    color: #ff91aa;
+    font-size: 13px;
+}
+
+/* AVERTISSEMENT */
+
+.booking-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    margin-top: 3px;
+    border: 1px solid rgba(255,138,50,.2);
+    border-radius: 12px;
+    background: rgba(255,138,50,.075);
+}
+
+.warning-icon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #17100a;
+    font-weight: 900;
+}
+
+.booking-warning strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #ffc18c;
+    font-size: 13px;
+}
+
+.booking-warning p {
+    color: #b7a99d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* BOUTON */
+
+.booking-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 57px;
+    padding: 0 21px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(105deg, #ff399b, #a345f5 55%, #397bff);
+    box-shadow: 0 10px 28px rgba(145,71,255,.23);
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.booking-submit span {
+    font-size: 22px;
+    transition: transform .25s;
+}
+
+.booking-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(145,71,255,.4);
+}
+
+.booking-submit:hover span {
+    transform: translateX(5px);
+}
+
+.form-legal {
+    color: #777788;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* COLONNE DROITE */
+
+.booking-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* CARTE ÉVÉNEMENT */
+
+.booking-event-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 285px;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(255,57,155,.75), transparent 37%),
+        radial-gradient(circle at 80% 20%, rgba(54,217,255,.65), transparent 35%),
+        radial-gradient(circle at 65% 85%, rgba(145,71,255,.9), transparent 40%),
+        linear-gradient(135deg, #20102e, #0b1830);
+    box-shadow: 0 20px 45px rgba(0,0,0,.25);
+}
+
+.booking-event-card::before,
+.booking-event-card::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.booking-event-card::before {
+    top: 45px;
+    right: -55px;
+}
+
+.booking-event-card::after {
+    bottom: -85px;
+    left: -35px;
+    width: 180px;
+    height: 180px;
+}
+
+.event-card-top,
+.event-card-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.event-card-top {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.event-edition {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    font-size: 16px;
+}
+
+.event-card-art {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0;
+}
+
+.art-word {
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 5vw, 57px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1;
+    text-shadow: 0 4px 20px rgba(0,0,0,.2);
+}
+
+.art-subtitle {
+    margin-top: 8px;
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.event-card-bottom {
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,.25);
+}
+
+.event-card-bottom span {
+    max-width: 145px;
+    color: rgba(255,255,255,.8);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.event-card-bottom strong {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* TARIFS */
+
+.booking-prices {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 19px;
+    background: #15151e;
+}
+
+.side-label {
+    color: #ff69b0;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.booking-prices h3 {
+    margin: 7px 0 21px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+}
+
+.price-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 14px;
+    margin-top: 10px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+    background: rgba(255,255,255,.025);
+}
+
+.price-option > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.price-option > div > strong {
+    color: #f4f4fa;
+    font-size: 13px;
+}
+
+.price-option > div > small {
+    color: #9292a3;
+    font-size: 11px;
+}
+
+.price-option-featured {
+    border-color: rgba(255,62,157,.4);
+    background: linear-gradient(100deg, rgba(255,62,157,.10), rgba(145,71,255,.12));
+}
+
+.price-value {
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.price-value small {
+    color: #a5a5b5;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+}
+
+/* LIMITE DE 50 */
+
+.booking-limit {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 0 0;
+    margin-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.09);
+}
+
+.booking-limit > span {
+    color: transparent;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    background-clip: text;
+    -webkit-background-clip: text;
+    font-family: 'Outfit', sans-serif;
+    font-size: 43px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.booking-limit p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #9999aa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.booking-limit p strong {
+    color: white;
+    font-size: 12px;
+}
+
+/* SÉCURITÉ */
+
+.booking-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid rgba(54,217,255,.2);
+    border-radius: 15px;
+    background: rgba(54,217,255,.055);
+}
+
+.booking-security > span {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(54,217,255,.15);
+    color: var(--cyan);
+    font-weight: 900;
+}
+
+.booking-security p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #9999aa;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.booking-security p strong {
+    color: #d9f8ff;
+    font-size: 13px;
+}
+
+/* ==================================================
+   RESPONSIVE TABLETTE
+   ================================================== */
+
+@media (max-width: 900px) {
+    .booking-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+        gap: 18px;
+    }
+
+    .booking-card {
+        padding: 25px;
+    }
+
+    .booking-heading h1 {
+        font-size: 58px;
+    }
+}
+
+/* ==================================================
+   RESPONSIVE MOBILE
+   ================================================== */
+
+@media (max-width: 680px) {
+    .booking-page {
+        padding: 30px 14px 55px;
+    }
+
+    .booking-container {
+        width: 100%;
+    }
+
+    .booking-back {
+        margin-bottom: 30px;
+    }
+
+    .booking-heading {
+        margin-bottom: 28px;
+    }
+
+    .booking-heading h1 {
+        font-size: clamp(42px, 12vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .booking-heading > p {
+        font-size: 13px;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .booking-card {
+        padding: 21px 17px;
+        border-radius: 18px;
+    }
+
+    .booking-card-heading {
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .booking-card-heading h2 {
+        font-size: 21px;
+    }
+
+    .booking-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .booking-field input,
+    .booking-field select,
+    .booking-field textarea {
+        min-height: 51px;
+        font-size: 14px;
+    }
+
+    .booking-side {
+        gap: 15px;
+    }
+
+    .booking-event-card {
+        min-height: 250px;
+    }
+
+    .booking-prices {
+        padding: 21px 17px;
+    }
+
+    .booking-submit {
+        min-height: 55px;
+        font-size: 13px;
+    }
+}
+
+/* PETITS TÉLÉPHONES */
+
+@media (max-width: 380px) {
+    .booking-page {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .booking-card {
+        padding: 17px 13px;
+    }
+
+    .booking-heading h1 {
+        font-size: 40px;
+    }
+
+    .booking-card-heading h2 {
+        font-size: 19px;
+    }
+
+    .price-value {
+        font-size: 22px;
+    }
+}
+</style>
+
+<section class="booking-page reservation-page">
+
+    <div class="booking-container">
+
+        <a class="booking-back" href="{% url 'billetterie:accueil' %}">
+            <span>←</span> Retour à l'accueil
+        </a>
+
+        <div class="booking-heading">
+            <div class="booking-tag">
+                <span class="booking-tag-dot"></span>
+                PRÉVENTE · HOLI COLOR 03
+            </div>
+
+            <h1>Ta place.<br><span>Ton expérience.</span></h1>
+
+            <p>
+                Prépare-toi à vivre une journée remplie de couleurs,
+                de musique et de souvenirs.
+            </p>
+        </div>
+
+        <div class="booking-layout">
+
+            <div class="booking-form-column">
+                <div class="booking-card">
+
+                    <div class="booking-card-heading">
+                        <div>
+                            <span class="booking-step">ÉTAPE UNIQUE</span>
+                            <h2>Informations personnelles</h2>
+                            <p>Remplis soigneusement les informations ci-dessous.</p>
+                        </div>
+                        <div class="booking-icon">✦</div>
+                    </div>
+
+                    <form method="post" class="form-card booking-form">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="form-errors">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        {% for field in form %}
+                            <div class="form-field booking-field">
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                    {% if field.field.required %}
+                                        <span class="required-star">*</span>
+                                    {% endif %}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="field-help">{{ field.help_text }}</small>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <small class="field-error">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="booking-warning">
+                            <span class="warning-icon">!</span>
+                            <div>
+                                <strong>Attention aux informations</strong>
+                                <p>Vérifie ton numéro WhatsApp avant de valider ta réservation.</p>
+                            </div>
+                        </div>
+
+                        <button class="button button-primary button-full booking-submit" type="submit">
+                            Confirmer ma réservation
+                            <span>→</span>
+                        </button>
+
+                        <p class="form-legal">
+                            La réservation bloque les places. Le billet ne donne accès
+                            à l'événement qu'après confirmation du paiement.
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <aside class="booking-side">
+
+                <div class="booking-event-card">
+                    <div class="event-card-top">
+                        <span>HOLI COLOR</span>
+                        <span class="event-edition">03</span>
+                    </div>
+
+                    <div class="event-card-art">
+                        <span class="art-word">COLOR</span>
+                        <span class="art-subtitle">FEEL THE COLORS</span>
+                    </div>
+
+                    <div class="event-card-bottom">
+                        <span>UNE EXPÉRIENCE ORGANISÉE PAR</span>
+                        <strong>ÉQUIPE 667</strong>
+                    </div>
+                </div>
+
+                <div class="booking-prices">
+                    <span class="side-label">NOS FORMULES</span>
+                    <h3>Choisis ton billet.</h3>
+
+                    <div class="price-option">
+                        <div>
+                            <strong>Billet individuel</strong>
+                            <small>1 entrée · 1 polo</small>
+                        </div>
+                        <strong class="price-value">15 <small>USD</small></strong>
+                    </div>
+
+                    <div class="price-option price-option-featured">
+                        <div>
+                            <strong>Billet couple</strong>
+                            <small>2 entrées · 2 polos</small>
+                        </div>
+                        <strong class="price-value">25 <small>USD</small></strong>
+                    </div>
+
+                    <div class="booking-limit">
+                        <span>50</span>
+                        <p>
+                            <strong>Premiers billets uniquement</strong>
+                            Les réservations sont limitées aux 50 premières places.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="booking-security">
+                    <span>✓</span>
+                    <p>
+                        <strong>Ton code personnel</strong>
+                        Après réservation, conserve ton code pour retrouver ton billet.
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
