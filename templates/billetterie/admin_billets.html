@@ -1,0 +1,277 @@
+{% extends "billetterie/admin_base.html" %}
+
+{% block title %}Billets — HOLI COLOR ADMIN{% endblock %}
+{% block topbar_title %}Gestion des billets{% endblock %}
+
+{% block content %}
+
+<style>
+.ticket-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.ticket-count {
+    padding: 10px 15px;
+    border: 1px solid rgba(166,107,255,.2);
+    border-radius: 11px;
+    background: rgba(166,107,255,.09);
+    color: #c9a9ff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ticket-filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #1c1c29;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+}
+
+.ticket-filter {
+    flex: 1;
+    min-width: 190px;
+}
+
+.ticket-card {
+    overflow: hidden;
+    background: #1c1c29;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+}
+
+.ticket-card-heading {
+    padding: 19px 21px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.ticket-card-heading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.ticket-card-heading p {
+    margin: 5px 0 0;
+    color: #9292a7;
+    font-size: 10px;
+}
+
+.ticket-number {
+    display: block;
+    max-width: 180px;
+    color: #c9a9ff;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.ticket-person {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ticket-status {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ticket-valid {
+    background: rgba(57,217,154,.12);
+    color: #72e9b7;
+}
+
+.ticket-invalid {
+    background: rgba(255,99,120,.12);
+    color: #ff91a0;
+}
+
+.ticket-used {
+    background: rgba(255,155,66,.12);
+    color: #ffbd7e;
+}
+
+.ticket-qr {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 8px;
+    background: white;
+}
+
+.ticket-empty {
+    padding: 40px 15px !important;
+    color: #9999ad !important;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .ticket-filters {
+        padding: 13px;
+    }
+
+    .ticket-filter {
+        min-width: 100%;
+    }
+}
+</style>
+
+<header class="page-heading ticket-heading">
+    <div>
+        <p class="page-eyebrow">BILLETTERIE ÉLECTRONIQUE</p>
+        <h1 class="page-title">Billets & QR codes</h1>
+        <p class="page-description">
+            Consulte les billets générés et vérifie leur état.
+        </p>
+    </div>
+
+    <div class="ticket-count">
+        {{ billets|length }} billet(s)
+    </div>
+</header>
+
+<form method="get" class="ticket-filters">
+
+    <div class="ticket-filter admin-form-group">
+        <label for="ticket-search">Rechercher un billet</label>
+        <input
+            class="admin-input"
+            type="search"
+            id="ticket-search"
+            name="q"
+            value="{{ recherche }}"
+            placeholder="Nom du participant ou numéro du billet..."
+        >
+    </div>
+
+    <button type="submit" class="admin-button">
+        Rechercher
+    </button>
+
+    <a href="{% url 'billetterie:billets' %}" class="admin-button admin-button-secondary">
+        Réinitialiser
+    </a>
+
+</form>
+
+<section class="ticket-card">
+
+    <div class="ticket-card-heading">
+        <h2>Tous les billets</h2>
+        <p>Numéros uniques et codes QR associés aux participants.</p>
+    </div>
+
+    <div class="admin-table-wrap">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Numéro du billet</th>
+                    <th>Participant</th>
+                    <th>QR code</th>
+                    <th>Validité</th>
+                    <th>Utilisation</th>
+                    <th>Date d'entrée</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for billet in billets %}
+
+                <tr>
+
+                    <td>
+                        <span class="ticket-number">
+                            {{ billet.numero }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="ticket-person">
+                            {{ billet.reservation.nom_complet }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if billet.qr_code %}
+                            <a href="{{ billet.qr_code.url }}" target="_blank">
+                                <img
+                                    src="{{ billet.qr_code.url }}"
+                                    alt="QR code du billet"
+                                    class="ticket-qr"
+                                >
+                            </a>
+                        {% else %}
+                            <span style="color:#9292a7;">Non généré</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if billet.valide %}
+                            <span class="ticket-status ticket-valid">
+                                Valide
+                            </span>
+                        {% else %}
+                            <span class="ticket-status ticket-invalid">
+                                Non valide
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if billet.utilise %}
+                            <span class="ticket-status ticket-used">
+                                Déjà utilisé
+                            </span>
+                        {% else %}
+                            <span class="ticket-status ticket-valid">
+                                Non utilisé
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if billet.date_validation %}
+                            {{ billet.date_validation|date:"d/m/Y H:i" }}
+                        {% else %}
+                            <span style="color:#9292a7;">Pas encore entré</span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="ticket-empty">
+                        Aucun billet trouvé.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+
+    <title>{% block title %}HOLI COLOR — 3ᵉ ÉDITION{% endblock %}</title>
+    <meta name="description" content="HOLI COLOR — 3ᵉ ÉDITION. Une expérience de couleurs, de musique et de partage organisée par l'équipe 667.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Feuille de style principale -->
+    <link rel="stylesheet" href="{% static 'billetterie/css/style.css' %}?v=7">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="{% url 'billetterie:accueil' %}">
+        <span class="brand-mark">HC</span>
+
+        <span>
+            HOLI COLOR
+            <small>3ᵉ ÉDITION</small>
+        </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+        <a href="{% url 'billetterie:accueil' %}">Accueil</a>
+        <a href="{% url 'billetterie:reserver' %}">Réserver</a>
+        <a href="{% url 'billetterie:retrouver' %}">Mon billet</a>
+    </nav>
+
+    <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Changer le thème"
+        title="Changer le thème"
+    >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+        </svg>
+    </button>
+
+</header>
+
+<main>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="site-footer">
+
+    <div>
+        <strong>HOLI COLOR — 3ᵉ ÉDITION</strong>
+        <span>Organisé par l'équipe 667</span>
+    </div>
+
+    <span>
+        © {% now "Y" %} — Tous droits réservés <br>
+        Développé par NGALWE AMIMWENE Nostavie, étudiant <br>
+        À l'Université de Kinshasa. Contact : 0826047160 STROZZI667<br>
+              
+
+    </span>
+
+</footer>
+
+<!-- JavaScript principal -->
+<script src="{% static 'billetterie/js/app.js' %}?v=3"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

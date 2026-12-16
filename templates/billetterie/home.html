@@ -1,0 +1,277 @@
+{% extends "billetterie/base.html" %}
+{% load static %}
+
+{% block title %}HOLI COLOR — 3ᵉ ÉDITION{% endblock %}
+
+{% block content %}
+
+<div class="home-page">
+
+    <!-- HERO PRINCIPAL -->
+    <section class="holi-hero"
+        style="background-image: url('{% static 'images/color edition.jpg.JPG' %}');">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                ✦ LE RENDEZ-VOUS DES COULEURS ✦
+            </span>
+
+            <h1>
+                HOLI
+                <span>COLOR.</span>
+            </h1>
+
+            <div class="hero-line"></div>
+
+            <div class="hero-edition">
+                3ᵉ ÉDITION
+            </div>
+
+            <p class="hero-description">
+                Prépare-toi à vivre une expérience exceptionnelle.
+                Une journée de couleurs, de musique, de partage
+                et de souvenirs inoubliables avec l'équipe 667.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'billetterie:reserver' %}"
+                   class="holi-button">
+                    RÉSERVER MON BILLET <span>↗</span>
+                </a>
+
+                <a href="#decouvrir" class="holi-link">
+                    Découvrir l'événement ↓
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-side-text">
+            HOLI COLOR — ÉQUIPE 667
+        </div>
+
+        <div class="hero-bottom">
+            <span>COULEURS</span>
+            <span>MUSIQUE</span>
+            <span>PARTAGE</span>
+            <span>ÉQUIPE 667</span>
+        </div>
+
+        <div class="hero-scroll">
+            DÉFILER POUR DÉCOUVRIR
+            <span>↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="holi-intro" id="decouvrir">
+
+        <div class="intro-heading">
+
+            <span class="section-tag">
+                BIENVENUE À HOLI COLOR
+            </span>
+
+            <h2>
+                Bien plus qu'un événement,
+                <span>une expérience.</span>
+            </h2>
+
+        </div>
+
+        <div class="intro-description">
+
+            <p>
+                HOLI COLOR revient pour sa troisième édition avec
+                une ambition : réunir les personnes autour d'un
+                moment unique rempli de couleurs, d'énergie et
+                de bonne humeur.
+            </p>
+
+            <p>
+                Prépare-toi à partager une expérience exceptionnelle
+                avec tes amis, à profiter de l'ambiance et à créer
+                des souvenirs qui resteront longtemps.
+            </p>
+
+            <a href="{% url 'billetterie:reserver' %}"
+               class="text-link">
+                Je réserve ma place →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- BILLETS -->
+    <section class="holi-tickets" id="billets">
+
+        <div class="tickets-heading">
+
+            <div>
+                <span class="section-tag">
+                    RÉSERVATION EN LIGNE
+                </span>
+
+                <h2>
+                    Choisis ton <span>billet.</span>
+                </h2>
+            </div>
+
+            <p>
+                Réserve dès maintenant et assure ta participation
+                à la troisième édition de HOLI COLOR.
+            </p>
+
+        </div>
+
+
+        <div class="holi-ticket-grid">
+
+            <!-- INDIVIDUEL -->
+            <article class="holi-ticket">
+
+                <span class="ticket-number">01 — SOLO</span>
+
+                <h3>Billet individuel</h3>
+
+                <div class="ticket-price">
+                    15<small> $</small>
+                </div>
+
+                <div class="ticket-separator"></div>
+
+                <p>✓ Une entrée pour une personne.</p>
+                <p>✓ 1 polo HOLI COLOR inclus.</p>
+
+                <a href="{% url 'billetterie:reserver' %}">
+                    RÉSERVER CE BILLET →
+                </a>
+
+            </article>
+
+
+            <!-- COUPLE -->
+            <article class="holi-ticket ticket-highlight">
+
+                <span class="ticket-number">02 — DUO</span>
+
+                <span class="ticket-popular">
+                    OFFRE DUO
+                </span>
+
+                <h3>Billet couple</h3>
+
+                <div class="ticket-price">
+                    25<small> $</small>
+                </div>
+
+                <div class="ticket-separator"></div>
+
+                <p>✓ Deux entrées pour deux personnes.</p>
+                <p>✓ 2 polos HOLI COLOR inclus.</p>
+
+                <a href="{% url 'billetterie:reserver' %}">
+                    RÉSERVER CE BILLET →
+                </a>
+
+            </article>
+
+        </div>
+
+
+        <!-- PLACES LIMITÉES -->
+        <div class="limited-notice">
+
+            <div class="notice-icon">!</div>
+
+            <div>
+                <strong>
+                    SEULEMENT 50 PREMIÈRES RÉSERVATIONS
+                </strong>
+
+                <p>
+                    Les réservations sont limitées aux 50 premiers
+                    participants. Ne tarde pas à réserver ton billet.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ÉQUIPE 667 -->
+    <section class="holi-about" id="equipe">
+
+        <div class="about-number">
+            667
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-tag">
+                À PROPOS DE NOUS
+            </span>
+
+            <h2>
+                Une équipe.<br>
+                Une vision.<br>
+                <span>Une expérience.</span>
+            </h2>
+
+            <p>
+                HOLI COLOR est porté par l'équipe 667, avec la volonté
+                de proposer des moments de rassemblement, de joie
+                et de partage.
+            </p>
+
+            <p>
+                Cette troisième édition marque une nouvelle étape
+                dans notre aventure. Merci à toutes les personnes
+                qui nous accompagnent depuis le début.
+            </p>
+
+            <strong>
+                ORGANISÉ PAR L'ÉQUIPE 667
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPEL FINAL -->
+    <section class="holi-final">
+
+        <span class="section-tag">
+            LA COULEUR NOUS RASSEMBLE
+        </span>
+
+        <h2>
+            On se retrouve<br>
+            à HOLI COLOR ?
+        </h2>
+
+        <p>
+            Les 50 premières réservations seulement.
+        </p>
+
+        <a href="{% url 'billetterie:reserver' %}"
+           class="holi-button">
+            RÉSERVER MON BILLET <span>↗</span>
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

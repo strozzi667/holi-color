@@ -1,0 +1,581 @@
+{% extends "billetterie/base.html" %}
+
+{% block title %}Mon espace — HOLI COLOR{% endblock %}
+
+{% block content %}
+<style>
+.hc-client {
+    --bg: #0b0b12;
+    --card: #171722;
+    --text: #fff;
+    --muted: #a6a6b7;
+    --border: rgba(255,255,255,.10);
+    --pink: #ff398b;
+    --purple: #9747ff;
+    --blue: #328bff;
+
+    min-height: 100vh;
+    padding: 35px 18px 65px;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,57,139,.13), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(151,71,255,.16), transparent 32%),
+        var(--bg);
+}
+
+.hc-client * {
+    box-sizing: border-box;
+}
+
+.hc-container {
+    max-width: 1120px;
+    margin: auto;
+}
+
+.hc-client a {
+    text-decoration: none;
+}
+
+.hc-client .hc-back {
+    display: inline-block;
+    color: #c7aaff;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 28px;
+}
+
+.hc-client .hc-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.hc-client .hc-eyebrow {
+    color: #c49aff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.hc-client .hc-heading h1 {
+    color: white;
+    font-size: clamp(27px, 5vw, 40px);
+    font-weight: 950;
+    letter-spacing: -1.5px;
+    margin: 0 0 10px;
+}
+
+.hc-client .hc-heading h1 span {
+    background: linear-gradient(100deg, var(--pink), var(--purple), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hc-client .hc-intro {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.hc-client .hc-logout {
+    color: white;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.04);
+    padding: 12px 17px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.hc-client .hc-logout:hover {
+    border-color: var(--pink);
+    background: rgba(255,57,139,.10);
+}
+
+.hc-client .hc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.hc-client .hc-card {
+    background: rgba(23,23,34,.96);
+    border: 1px solid var(--border);
+    border-radius: 21px;
+    padding: 25px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.20);
+    min-width: 0;
+}
+
+.hc-client .hc-card h2 {
+    color: white;
+    font-size: 21px;
+    font-weight: 900;
+    margin: 0 0 20px;
+}
+
+.hc-client .hc-reference {
+    overflow-wrap: anywhere;
+    font-size: 11px;
+}
+
+.hc-client .hc-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.hc-client .hc-summary span {
+    color: var(--muted);
+}
+
+.hc-client .hc-summary strong {
+    color: white;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.hc-client .hc-status {
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.hc-client .hc-status.success {
+    color: #8df0b9;
+    background: rgba(42,211,125,.10);
+    border: 1px solid rgba(42,211,125,.25);
+}
+
+.hc-client .hc-status.pending {
+    color: #ffd58b;
+    background: rgba(255,177,58,.09);
+    border: 1px solid rgba(255,177,58,.22);
+}
+
+.hc-client .hc-status.error {
+    color: #ff9baa;
+    background: rgba(255,70,90,.09);
+    border: 1px solid rgba(255,70,90,.22);
+}
+
+.hc-client .hc-muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.hc-client .hc-form label {
+    display: block;
+    color: #dedeea;
+    font-size: 11px;
+    font-weight: 800;
+    margin: 17px 0 9px;
+}
+
+.hc-client .hc-form input,
+.hc-client .hc-form select {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #10101a;
+    color: white;
+    font-size: 13px;
+    outline: none;
+}
+
+.hc-client .hc-form input:focus,
+.hc-client .hc-form select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(151,71,255,.12);
+}
+
+.hc-client .hc-form select option {
+    background: #171722;
+    color: white;
+}
+
+.hc-client .hc-button {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    min-height: 50px;
+    margin-top: 22px;
+    color: white;
+    background: linear-gradient(110deg, var(--pink), var(--purple), var(--blue));
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.hc-client .hc-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.hc-client .hc-ticket-heading {
+    margin: 38px 0 20px;
+}
+
+.hc-client .hc-ticket-heading h2 {
+    color: white;
+    font-size: 24px;
+    font-weight: 950;
+    margin: 0 0 8px;
+}
+
+.hc-client .hc-ticket-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hc-client .hc-ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hc-client .hc-ticket {
+    background: linear-gradient(145deg, #1c1b2b, #11111b);
+    border: 1px solid rgba(151,71,255,.24);
+    border-radius: 19px;
+    padding: 21px;
+    overflow: hidden;
+}
+
+.hc-client .hc-ticket-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.hc-client .hc-ticket-label {
+    color: #c49aff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.hc-client .hc-ticket h3 {
+    color: white;
+    font-size: 18px;
+    margin: 0 0 7px;
+}
+
+.hc-client .hc-ticket-event {
+    color: var(--muted);
+    font-size: 10px;
+    margin: 0 0 18px;
+}
+
+.hc-client .hc-ticket-number {
+    display: block;
+    color: #aaa2bd;
+    font-size: 9px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    margin-bottom: 15px;
+}
+
+.hc-client .hc-qr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 12px;
+    border-radius: 13px;
+    min-height: 155px;
+    margin: 15px auto;
+    width: 165px;
+    max-width: 100%;
+}
+
+.hc-client .hc-qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.hc-client .hc-no-qr {
+    color: #77778b;
+    text-align: center;
+    font-size: 11px;
+}
+
+.hc-client .hc-ticket-state {
+    display: block;
+    padding: 10px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 850;
+    margin-top: 15px;
+}
+
+.hc-client .hc-ticket-state.paid {
+    color: #8df0b9;
+    background: rgba(42,211,125,.10);
+}
+
+.hc-client .hc-ticket-state.pending {
+    color: #ffd58b;
+    background: rgba(255,177,58,.10);
+}
+
+.hc-client .hc-ticket-state.used {
+    color: #ff9baa;
+    background: rgba(255,70,90,.10);
+}
+
+.hc-client .hc-empty {
+    background: rgba(255,255,255,.03);
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+@media(max-width: 760px) {
+    .hc-client .hc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hc-client .hc-ticket-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+    .hc-client {
+        padding: 22px 12px 45px;
+    }
+
+    .hc-client .hc-card {
+        padding: 19px;
+    }
+
+    .hc-client .hc-heading {
+        align-items: flex-start;
+    }
+
+    .hc-client .hc-logout {
+        display: inline-block;
+    }
+}
+</style>
+
+<section class="hc-client">
+<div class="hc-container">
+
+    <a class="hc-back" href="{% url 'billetterie:accueil' %}">
+        ← Retour à HOLI COLOR
+    </a>
+
+    <header class="hc-heading">
+        <div>
+            <p class="hc-eyebrow">ESPACE PARTICIPANT · HOLI COLOR</p>
+            <h1>Bonjour <span>{{ reservation.nom_complet }}</span>.</h1>
+            <p class="hc-intro">
+                Retrouve ici les informations et le suivi de ta réservation.
+            </p>
+        </div>
+
+        <a class="hc-logout" href="{% url 'billetterie:quitter_espace' %}">
+            Quitter mon espace →
+        </a>
+    </header>
+
+    <div class="hc-grid">
+
+        <article class="hc-card">
+            <p class="hc-eyebrow">MA RÉSERVATION</p>
+            <h2>{{ reservation.get_type_billet_display }}</h2>
+
+            <div class="hc-summary">
+                <span>Référence</span>
+                <strong class="hc-reference">{{ reservation.numero }}</strong>
+            </div>
+
+            <div class="hc-summary">
+                <span>Montant</span>
+                <strong>{{ reservation.montant }} USD</strong>
+            </div>
+
+            <div class="hc-summary">
+                <span>Statut réservation</span>
+                <strong>{{ reservation.get_statut_display }}</strong>
+            </div>
+
+            <div class="hc-summary">
+                <span>Statut paiement</span>
+                <strong>{{ reservation.paiement.get_statut_display }}</strong>
+            </div>
+
+            {% if reservation.statut == "confirmee" and reservation.paiement.statut == "confirme" %}
+                <div class="hc-status success">
+                    ✓ Paiement et réservation confirmés.
+                    Tes billets sont prêts. Présente ton QR code à l'entrée.
+                </div>
+            {% elif reservation.paiement.statut == "refuse" %}
+                <div class="hc-status error">
+                    ✕ Ton paiement a été refusé.
+                    Contacte l'équipe HOLI COLOR pour obtenir des informations.
+                </div>
+            {% else %}
+                <div class="hc-status pending">
+                    ◷ Ta réservation est enregistrée.
+                    Le paiement attend encore sa vérification par l'administration.
+                </div>
+            {% endif %}
+        </article>
+
+        <article class="hc-card">
+            <p class="hc-eyebrow">ESPACE PAIEMENT</p>
+            <h2>Déclarer un paiement.</h2>
+
+            <p class="hc-muted">
+                Si tu as déjà effectué ton paiement, indique le moyen utilisé
+                et sa référence de transaction. L'administration vérifiera
+                la réception effective des fonds.
+            </p>
+
+            {% if reservation.paiement.statut == "confirme" %}
+                <div class="hc-status success">
+                    ✓ Ton paiement est déjà confirmé. Aucune autre déclaration
+                    n'est nécessaire.
+                </div>
+            {% elif reservation.paiement.statut == "refuse" %}
+                <div class="hc-status error">
+                    Ton paiement a été refusé. Contacte l'administration
+                    avant d'effectuer une nouvelle démarche.
+                </div>
+            {% else %}
+                <form method="post"
+                      action="{% url 'billetterie:declarer_paiement' reservation.numero %}"
+                      class="hc-form">
+
+                    {% csrf_token %}
+
+                    <label for="id_methode">MOYEN DE PAIEMENT</label>
+
+                    <select name="methode" id="id_methode" required>
+                        <option value="">Choisir un moyen de paiement</option>
+                        <option value="mpesa">M-Pesa</option>
+                        <option value="airtel_money">Airtel Money</option>
+                        <option value="orange_money">Orange Money</option>
+                        <option value="cash">Espèces</option>
+                        <option value="other">Autre</option>
+                    </select>
+
+                    <label for="id_reference">RÉFÉRENCE DE TRANSACTION</label>
+
+                    <input
+                        type="text"
+                        name="reference"
+                        id="id_reference"
+                        placeholder="Ex. : référence de transaction"
+                        value="{{ reservation.paiement.reference }}"
+                        required
+                    >
+
+                    <button class="hc-button" type="submit">
+                        ENVOYER MA RÉFÉRENCE →
+                    </button>
+                </form>
+            {% endif %}
+        </article>
+
+    </div>
+
+    <div class="hc-ticket-heading">
+        <p class="hc-eyebrow">ACCÈS À L'ÉVÉNEMENT</p>
+        <h2>Mes billets QR.</h2>
+        <p>Chaque billet possède son propre QR code.</p>
+    </div>
+
+    <div class="hc-ticket-grid">
+
+        {% for ticket in reservation.billets.all %}
+
+            <article class="hc-ticket">
+
+                <div class="hc-ticket-top">
+                    <span class="hc-ticket-label">HOLI COLOR · 3ᵉ ÉDITION</span>
+                    <span class="hc-ticket-label">ÉQUIPE 667</span>
+                </div>
+
+                <span class="hc-ticket-number">
+                    BILLET N° {{ ticket.numero }}
+                </span>
+
+                <h3>{{ reservation.nom_complet }}</h3>
+
+                <p class="hc-ticket-event">
+                    {{ reservation.get_type_billet_display }}
+                </p>
+
+                {% if ticket.qr_code %}
+                    <div class="hc-qr">
+                        <img src="{{ ticket.qr_code.url }}"
+                             alt="QR code du billet {{ ticket.numero }}">
+                    </div>
+                {% else %}
+                    <div class="hc-qr">
+                        <p class="hc-no-qr">QR code non disponible.</p>
+                    </div>
+                {% endif %}
+
+                {% if ticket.utilise %}
+                    <span class="hc-ticket-state used">
+                        ENTRÉE DÉJÀ UTILISÉE
+                    </span>
+                {% elif reservation.statut == "confirmee" and reservation.paiement.statut == "confirme" and ticket.valide %}
+                    <span class="hc-ticket-state paid">
+                        BILLET VALIDÉ · PRÊT À PRÉSENTER
+                    </span>
+                {% else %}
+                    <span class="hc-ticket-state pending">
+                        EN ATTENTE DE CONFIRMATION
+                    </span>
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="hc-empty">
+                Aucun billet n'est disponible pour cette réservation.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+</section>
+{% endblock %}

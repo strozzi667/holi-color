@@ -1,0 +1,361 @@
+{% extends "billetterie/admin_base.html" %}
+
+{% block title %}Paiements — HOLI COLOR ADMIN{% endblock %}
+{% block topbar_title %}Gestion des paiements{% endblock %}
+
+{% block content %}
+
+<style>
+.payment-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.payment-count {
+    padding: 10px 15px;
+    border: 1px solid rgba(166,107,255,.2);
+    border-radius: 11px;
+    background: rgba(166,107,255,.09);
+    color: #c9a9ff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.payment-filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #1c1c29;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+}
+
+.payment-filter {
+    flex: 1;
+    min-width: 180px;
+}
+
+.payment-card {
+    overflow: hidden;
+    background: #1c1c29;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+}
+
+.payment-card-heading {
+    padding: 19px 21px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.payment-card-heading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.payment-card-heading p {
+    margin: 5px 0 0;
+    color: #9292a7;
+    font-size: 10px;
+}
+
+.payment-person {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.payment-reference {
+    display: block;
+    margin-top: 5px;
+    color: #9292a7;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.payment-method {
+    color: #c7c7d7;
+    font-size: 11px;
+}
+
+.payment-amount {
+    color: #75c4ff !important;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.payment-status {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.payment-waiting {
+    background: rgba(255,155,66,.12);
+    color: #ffbd7e;
+}
+
+.payment-confirmed {
+    background: rgba(57,217,154,.12);
+    color: #72e9b7;
+}
+
+.payment-refused {
+    background: rgba(255,99,120,.12);
+    color: #ff91a0;
+}
+
+.payment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.payment-action {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.payment-confirm-button {
+    background: rgba(57,217,154,.13);
+    color: #72e9b7;
+}
+
+.payment-confirm-button:hover {
+    background: #219b70;
+    color: white;
+}
+
+.payment-refuse-button {
+    background: rgba(255,99,120,.12);
+    color: #ff91a0;
+}
+
+.payment-refuse-button:hover {
+    background: #d94360;
+    color: white;
+}
+
+.payment-empty {
+    padding: 40px 15px !important;
+    color: #9999ad !important;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .payment-filters {
+        padding: 13px;
+    }
+
+    .payment-filter {
+        min-width: 100%;
+    }
+}
+</style>
+
+<header class="page-heading payment-heading">
+    <div>
+        <p class="page-eyebrow">CONTRÔLE FINANCIER</p>
+        <h1 class="page-title">Paiements</h1>
+        <p class="page-description">
+            Vérifie les références et gère les paiements des participants.
+        </p>
+    </div>
+
+    <div class="payment-count">
+        {{ paiements|length }} paiement(s)
+    </div>
+</header>
+
+<form method="get" class="payment-filters">
+
+    <div class="payment-filter admin-form-group">
+        <label for="payment-search">Rechercher</label>
+        <input
+            class="admin-input"
+            type="search"
+            id="payment-search"
+            name="q"
+            value="{{ recherche }}"
+            placeholder="Nom ou référence..."
+        >
+    </div>
+
+    <div class="payment-filter admin-form-group">
+        <label for="payment-status">Statut du paiement</label>
+        <select
+            class="admin-select"
+            id="payment-status"
+            name="statut"
+        >
+            <option value="">Tous les paiements</option>
+            <option value="en_attente" {% if statut_filtre == "en_attente" %}selected{% endif %}>
+                En attente
+            </option>
+            <option value="confirme" {% if statut_filtre == "confirme" %}selected{% endif %}>
+                Confirmés
+            </option>
+            <option value="refuse" {% if statut_filtre == "refuse" %}selected{% endif %}>
+                Refusés
+            </option>
+        </select>
+    </div>
+
+    <button type="submit" class="admin-button">
+        Rechercher
+    </button>
+
+    <a href="{% url 'billetterie:paiements' %}" class="admin-button admin-button-secondary">
+        Réinitialiser
+    </a>
+
+</form>
+
+<section class="payment-card">
+
+    <div class="payment-card-heading">
+        <h2>Historique des paiements</h2>
+        <p>Références, montants et décisions de validation.</p>
+    </div>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Participant</th>
+                    <th>Moyen</th>
+                    <th>Référence</th>
+                    <th>Montant</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th>Décision</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for p in paiements %}
+
+                <tr>
+                    <td>
+                        <span class="payment-person">
+                            {{ p.reservation.nom_complet }}
+                        </span>
+                        <small class="payment-reference">
+                            {{ p.reservation.whatsapp }}
+                        </small>
+                    </td>
+
+                    <td class="payment-method">
+                        {{ p.methode|default:"Non renseigné" }}
+                    </td>
+
+                    <td>
+                        <span class="payment-reference">
+                            {{ p.reference|default:"Aucune référence" }}
+                        </span>
+                    </td>
+
+                    <td class="payment-amount">
+                        {{ p.reservation.montant }} $
+                    </td>
+
+                    <td>
+                        {% if p.date_paiement %}
+                            {{ p.date_paiement|date:"d/m/Y H:i" }}
+                        {% else %}
+                            <span style="color:#9292a7;">Non renseignée</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if p.statut == "confirme" %}
+                            <span class="payment-status payment-confirmed">
+                                Confirmé
+                            </span>
+                        {% elif p.statut == "refuse" %}
+                            <span class="payment-status payment-refused">
+                                Refusé
+                            </span>
+                        {% else %}
+                            <span class="payment-status payment-waiting">
+                                En attente
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if p.statut != "confirme" %}
+
+                            <div class="payment-actions">
+
+                                <form
+                                    method="post"
+                                    action="{% url 'billetterie:confirmer_paiement' p.pk %}"
+                                    onsubmit="return confirm('Confirmer ce paiement ?');"
+                                >
+                                    {% csrf_token %}
+                                    <button
+                                        type="submit"
+                                        class="payment-action payment-confirm-button"
+                                    >
+                                        Confirmer
+                                    </button>
+                                </form>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'billetterie:refuser_paiement' p.pk %}"
+                                    onsubmit="return confirm('Refuser ce paiement ?');"
+                                >
+                                    {% csrf_token %}
+                                    <button
+                                        type="submit"
+                                        class="payment-action payment-refuse-button"
+                                    >
+                                        Refuser
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        {% else %}
+                            <span style="color:#72e9b7;font-size:11px;font-weight:700;">
+                                Paiement validé
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="payment-empty">
+                        Aucun paiement trouvé.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
