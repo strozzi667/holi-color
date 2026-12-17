@@ -1,15 +1,20 @@
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Sécurité
+# --------------------------------------------------
+# SÉCURITÉ
+# --------------------------------------------------
+
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
     "cle-temporaire-uniquement-pour-developpement-local"
 )
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
+
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
@@ -17,7 +22,6 @@ ALLOWED_HOSTS = [
     "holi-color-dc24d77e.easyhost.fun",
     "holi-color-mivt.onrender.com",
 ]
-
 
 extra_hosts = os.environ.get("DJANGO_ALLOWED_HOSTS", "")
 ALLOWED_HOSTS += [
@@ -29,6 +33,7 @@ ALLOWED_HOSTS += [
 CSRF_TRUSTED_ORIGINS = [
     "https://holi-color-bb61e587.reverhost.com",
     "https://holi-color-dc24d77e.easyhost.fun",
+    "https://holi-color-mivt.onrender.com",
 ]
 
 extra_origins = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "")
@@ -38,7 +43,10 @@ CSRF_TRUSTED_ORIGINS += [
     if origin.strip()
 ]
 
-# Applications
+# --------------------------------------------------
+# APPLICATIONS
+# --------------------------------------------------
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -50,7 +58,10 @@ INSTALLED_APPS = [
     "reservations",
 ]
 
-# Middleware
+# --------------------------------------------------
+# MIDDLEWARE
+# --------------------------------------------------
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -64,7 +75,10 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "config.urls"
 
-# Templates
+# --------------------------------------------------
+# TEMPLATES
+# --------------------------------------------------
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -82,23 +96,62 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Base de données PostgreSQL
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("DB_NAME", "holi_color_db"),
-        "USER": os.environ.get("DB_USER", "postgres"),
-        "PASSWORD": os.environ.get("DB_PASSWORD", ""),
-        "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
-        "PORT": os.environ.get("DB_PORT", "5432"),
-        "CONN_MAX_AGE": 60,
-        "OPTIONS": {
-            "sslmode": os.environ.get("DB_SSLMODE", "prefer"),
-        },
-    }
-}
+# --------------------------------------------------
+# BASE DE DONNÉES POSTGRESQL
+# Render : DATABASE_URL
+# Local : paramètres DB_*
+# --------------------------------------------------
 
-# Validation des mots de passe
+database_url = os.environ.get("DATABASE_URL")
+
+if database_url:
+    parsed = urlparse(database_url)
+
+    if parsed.scheme not in ("postgres", "postgresql"):
+        raise ValueError(
+            "DATABASE_URL doit être une URL PostgreSQL valide."
+        )
+
+    query_params = parse_qs(parsed.query)
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(parsed.path.lstrip("/")),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname or "",
+            "PORT": str(parsed.port or 5432),
+            "CONN_MAX_AGE": 60,
+            "OPTIONS": {
+                "sslmode": query_params.get(
+                    "sslmode",
+                    [os.environ.get("DB_SSLMODE", "require")]
+                )[0],
+            },
+        }
+    }
+
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ.get("DB_NAME", "holi_color_db"),
+            "USER": os.environ.get("DB_USER", "postgres"),
+            "PASSWORD": os.environ.get("DB_PASSWORD", ""),
+            "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
+            "PORT": os.environ.get("DB_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+            "OPTIONS": {
+                "sslmode": os.environ.get("DB_SSLMODE", "prefer"),
+            },
+        }
+    }
+
+# --------------------------------------------------
+# VALIDATION DES MOTS DE PASSE
+# --------------------------------------------------
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -114,13 +167,20 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# Langue et fuseau horaire
+# --------------------------------------------------
+# LANGUE ET FUSEAU HORAIRE
+# --------------------------------------------------
+
 LANGUAGE_CODE = "fr-fr"
 TIME_ZONE = "Africa/Kinshasa"
+
 USE_I18N = True
 USE_TZ = True
 
-# Fichiers statiques
+# --------------------------------------------------
+# FICHIERS STATIQUES
+# --------------------------------------------------
+
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
@@ -130,11 +190,17 @@ STATICFILES_DIRS = [
     if folder.exists()
 ]
 
-# Fichiers médias : photos et QR codes
+# --------------------------------------------------
+# FICHIERS MÉDIAS
+# --------------------------------------------------
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-# Stockage des fichiers statiques
+# --------------------------------------------------
+# STOCKAGE
+# --------------------------------------------------
+
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
@@ -144,13 +210,23 @@ STORAGES = {
     },
 }
 
-# Courriels
+# --------------------------------------------------
+# COURRIELS
+# --------------------------------------------------
+
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-# Sécurité HTTPS en production
+# --------------------------------------------------
+# SÉCURITÉ HTTPS
+# --------------------------------------------------
+
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
+
+# --------------------------------------------------
+# CONFIGURATION DJANGO
+# --------------------------------------------------
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
