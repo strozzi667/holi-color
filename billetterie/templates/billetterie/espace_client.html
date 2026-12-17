@@ -520,7 +520,7 @@
 
     <div class="hc-ticket-grid">
 
-        {% for ticket in reservation.billets.all %}
+        {% for ticket in billets %}
 
             <article class="hc-ticket">
 
@@ -539,10 +539,12 @@
                     {{ reservation.get_type_billet_display }}
                 </p>
 
-                {% if ticket.qr_code %}
+                {% if ticket.qr_code_data_uri %}
                     <div class="hc-qr">
-                        <img src="{{ ticket.qr_code.url }}"
-                             alt="QR code du billet {{ ticket.numero }}">
+                        <img
+                            src="{{ ticket.qr_code_data_uri }}"
+                            alt="QR code du billet {{ ticket.numero }}"
+                        >
                     </div>
                 {% else %}
                     <div class="hc-qr">

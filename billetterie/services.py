@@ -1,12 +1,21 @@
+import base64
 from io import BytesIO
 
 import qrcode
-from django.core.files.base import ContentFile
 
 
-def generer_qr_code(ticket):
-    # Le QR contient uniquement l'identifiant unique du billet.
-    qr = qrcode.QRCode(version=1, box_size=8, border=3)
+def generer_qr_code_data_uri(ticket):
+    """
+    Génère le QR code directement en mémoire.
+    Le QR contient le numéro unique du billet.
+    Aucun fichier média n'est nécessaire.
+    """
+    qr = qrcode.QRCode(
+        version=1,
+        box_size=8,
+        border=3
+    )
+
     qr.add_data(str(ticket.numero))
     qr.make(fit=True)
 
@@ -18,8 +27,8 @@ def generer_qr_code(ticket):
     buffer = BytesIO()
     image.save(buffer, format="PNG")
 
-    ticket.qr_code.save(
-        f"ticket-{ticket.numero}.png",
-        ContentFile(buffer.getvalue()),
-        save=True
-    )
+    encoded = base64.b64encode(
+        buffer.getvalue()
+    ).decode("ascii")
+
+    return f"data:image/png;base64,{encoded}"

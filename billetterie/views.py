@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.hashers import make_password, check_password
 from django.db import transaction
-from django.db.models import Sum, Count
+from django.db.models import Sum
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
@@ -12,7 +12,7 @@ from django.views.decorators.http import require_POST
 
 from .forms import ReservationForm, LookupForm, PaymentReferenceForm
 from .models import Reservation, Paiement, Billet
-from .services import generer_qr_code
+from .services import generer_qr_code_data_uri
 
 
 # =========================================================
@@ -117,10 +117,9 @@ def reserver(request):
                 nombre_billets = places_demandees
 
                 for _ in range(nombre_billets):
-                    billet = Billet.objects.create(
+                    Billet.objects.create(
                         reservation=reservation
                     )
-                    generer_qr_code(billet)
 
             request.session["holi_last_reservation"] = str(
                 reservation.numero
@@ -211,10 +210,20 @@ def espace_client(request):
         messages.error(request, "Cette réservation a été annulée.")
         return redirect("billetterie:retrouver")
 
+    # Génération des QR codes directement en mémoire.
+    # Aucun fichier média n'est nécessaire.
+    billets = reservation.billets.all()
+
+    for billet in billets:
+        billet.qr_code_data_uri = generer_qr_code_data_uri(billet)
+
     return render(
         request,
         "billetterie/espace_client.html",
-        {"reservation": reservation}
+        {
+            "reservation": reservation,
+            "billets": billets,
+        }
     )
 
 
